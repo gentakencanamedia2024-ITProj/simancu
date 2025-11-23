@@ -1,0 +1,101 @@
+<style type="text/css">
+    th, td{
+    padding:5px;
+    color:black;
+    border: 1px solid #2f2f2f;
+    border-width: thin;
+    vertical-align: middle;
+    font-size: 12px;
+    font-family : Arial, Helvetica, sans-serif;
+    }
+    .align-left{
+    text-align: left;
+    }
+    .align-center{
+    text-align: center;
+    }
+    .align-right{
+    text-align: right;
+    }
+    .l_title{
+    font-family : Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    text-align: center;
+    margin: 0px;
+    }
+    .ket_gd{
+    margin: 0px;
+    font-size: 12px;
+    font-family : Arial, Helvetica, sans-serif;
+    text-align: center;
+    }
+    h4{
+        font-size: 14px;
+    }
+</style>
+<div class="card-body" id="print">
+    <div align="left">
+        <div class="row">
+            <div class="col-md-12">
+                <br/>
+                <center>
+                    <div>
+                        <h4 class="l_title">
+                            Laporan Riwayat Pelatihan Yang Belum Diikuti
+                        </h4>
+                        <p class="ket_gd">
+                            Sub Bagian : {{nama_sub_bagian}}
+                        </p>
+                        <p class="ket_gd">
+                            Karyawan : {{ nama_karyawan }}
+                        </p>
+                        <p class="ket_gd">
+                            Periode : {{ periode }}
+                        </p>
+                        <p class="ket_gd">
+                            Dicetak Oleh : {{ user.nama }}
+                        </p>
+                        <p class="ket_gd">
+                            Dicetak Pada : {{ "now"|date("d/m/Y") }}
+                        </p>
+                    </div>
+                </center><br>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="table-responsive">
+    <table border="1" style="border-collapse: collapse; width: 100%">
+        <thead>
+            <tr>
+                <th rowspan="2" class="text-center">
+                    Karyawan
+                </th>
+            </tr>
+            <tr>
+                <th class="text-center">
+                    Pelatihan Belum diikuti
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {%for key, val in data%}
+            <tr>
+                <td class="align-left" rowspan="{{val.rowspan}}">
+                    {{val.index.nama}}
+                </td>
+                <td class="align-center">
+                    {{val.index.jenis_pelatihan}}
+                </td>
+            </tr>
+            {%for k, v in val.pelatihan%}
+            <tr>
+                <td class="align-center">
+                    {{v.jenis_pelatihan}}
+                </td>
+            </tr>
+            {%endfor%}
+            {%endfor%}
+        </tbody>
+    </table>
+</div>

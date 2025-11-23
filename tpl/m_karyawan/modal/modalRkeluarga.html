@@ -1,0 +1,286 @@
+<div class="modal-header">
+    <h4 class="modal-title">
+        Data Keluarga
+    </h4>
+</div>
+<div class="modal-body">
+    <form class="form-horizontal form-validation" name="landaform" novalidate="">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Hubungan</label>
+                        <div class="col-sm-8">
+                            <select class="form-control form-control-sm" ng-model="form.hubungan" ng-disabled="is_view || is_edit" ng-change="resetform(form); gantijk(form.hubungan); statushubungan(form.hubungan)">
+                                <option value="">Pilih Hubungan</option>
+                                <option value="Orang Tua">Orang Tua</option>
+                                <option value="Istri" ng-if="form.opsijenkel == 'Laki'">Istri</option>
+                                <option value="Suami" ng-if="form.opsijenkel == 'Perempuan' ">Suami</option>
+                                <option value="Anak">Anak</option>
+                                <option value="Adik Kakak">Adik / Kakak</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">NIK</label>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.nik" ng-disabled="is_view" placeholder="Masukkan NIK" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Nama</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.nama" ng-disabled="is_view" placeholder="Masukkan Nama" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Jenis Kelamin</label>
+                        <div class="col-sm-8">
+                            <div class="btn-group">
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid ng-not-empty" ng-model="form.jenkel" ng-disabled="is_view || form.jenkelopsi == 'Perempuan'"  uib-btn-radio="'Laki'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.jenkel == 'Laki'"></i>
+                                    Laki Laki
+                                </label>
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid ng-not-empty" ng-model="form.jenkel" ng-disabled="is_view || form.jenkelopsi == 'Laki'"  uib-btn-radio="'Perempuan'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.jenkel == 'Perempuan'"></i>
+                                    Perempuan
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" ng-if="form.hubungan == 'Anak' || form.hubungan == 'Adik Kakak'">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Nama Bapak</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.nama_bapak" ng-disabled="is_view" placeholder="Masukkan Nama Bapak" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" ng-if="form.hubungan == 'Anak' || form.hubungan == 'Adik Kakak'">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Nama Ibu</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.nama_ibu" ng-disabled="is_view" placeholder="Masukkan Nama Ibu" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" ng-if="form.hubungan == 'Anak' || form.hubungan == 'Adik Kakak'">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Anak Ke</label>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.anak_ke" ng-disabled="is_view" placeholder="" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" ng-if="form.hubungan == 'Anak' || form.hubungan == 'Adik Kakak' || form.hubungan == 'Orang Tua'">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Status</label>
+                        <div class="col-sm-8">
+                            <div class="btn-group">
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid ng-not-empty" ng-model="form.status" ng-disabled="is_view"  uib-btn-radio="'Kandung'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.status == 'Kandung'"></i>
+                                    Kandung
+                                </label>
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid active ng-not-empty" ng-model="form.status" ng-disabled="is_view"  uib-btn-radio="'Tiri'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.status == 'Tiri'"></i>
+                                    Tiri
+                                </label>
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid active ng-not-empty" ng-model="form.status" ng-disabled="is_view"  uib-btn-radio="'Angkat'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.status == 'Angkat'"></i>
+                                    Angkat
+                                </label>
+                                <label ng-if="form.hubungan == 'Orang Tua'" class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid active ng-not-empty" ng-model="form.status" ng-disabled="is_view"  uib-btn-radio="'Mertua'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.status == 'Mertua'"></i>
+                                    Mertua
+                                </label>
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid active ng-not-empty" ng-model="form.status" ng-disabled="is_view"  uib-btn-radio="'Meninggal'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.status == 'Meninggal'"></i>
+                                    Meninggal
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" ng-if="form.hubungan == 'Anak' || form.hubungan == 'Adik Kakak'">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Menikah</label>
+                        <div class="col-sm-8">
+                            <div class="btn-group">
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid ng-not-empty" ng-model="form.status_menikah" ng-disabled="is_view"  uib-btn-radio="'sudah'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.status_menikah == 'sudah'"></i>
+                                    Sudah
+                                </label>
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid active ng-not-empty" ng-model="form.status_menikah" ng-disabled="is_view"  uib-btn-radio="'belum'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.status_menikah == 'belum'"></i>
+                                    Belum
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" ng-if="form.hubungan == 'Suami' || form.hubungan == 'Istri'">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">No Akte Nikah</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.no_akte_nikah" ng-disabled="is_view" placeholder="Masukkan No Akte Nikah" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" ng-if="form.hubungan == 'Suami' || form.hubungan == 'Istri'">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Tanggal Nikah</label>
+                        <div class="col-sm-8">
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control form-control-sm" ng-click="toggle($event, 'tanggal_nikah')"  is-open="opened.tanggal_nikah" uib-datepicker-popup="dd-MM-yyyy" ng-model="form.tanggal_nikah" ng-disabled="is_view"/>
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                            </div>                                        
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" ng-if="form.hubungan == 'Suami' || form.hubungan == 'Istri'">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Status</label>
+                        <div class="col-sm-8">
+                            <div class="btn-group">
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid ng-not-empty" ng-model="form.status" ng-disabled="is_view"  uib-btn-radio="'Aktif'" ng-click="resetformnikah(form)">
+                                    <i class="fa fa-check ng-scope" ng-if="form.status == 'Aktif'"></i>
+                                    Nikah
+                                </label>
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid active ng-not-empty" ng-model="form.status" ng-disabled="is_view"  uib-btn-radio="'Cerai'" ng-click="resetformnikah(form)">
+                                    <i class="fa fa-check ng-scope" ng-if="form.status == 'Cerai'"></i>
+                                    Cerai Hidup
+                                </label>
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid active ng-not-empty" ng-model="form.status" ng-disabled="is_view"  uib-btn-radio="'Meninggal'" ng-click="resetformnikah(form)">
+                                    <i class="fa fa-check ng-scope" ng-if="form.status == 'Meninggal'"></i>
+                                    Meninggal
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" ng-if="form.status == 'Cerai'">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Tanggal Cerai</label>
+                        <div class="col-sm-8">
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control form-control-sm" ng-click="toggle($event, 'tgl_nikah_cerai')"  is-open="opened.tgl_nikah_cerai" uib-datepicker-popup="dd-MM-yyyy" ng-model="form.tgl_nikah_cerai" ng-disabled="is_view"/>
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                            </div>                                        
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" ng-if="form.status == 'Meninggal'">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Tanggal Meninggal</label>
+                        <div class="col-sm-8">
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control form-control-sm" ng-click="toggle($event, 'tanggal_meninggal')"  is-open="opened.tanggal_meninggal" uib-datepicker-popup="dd-MM-yyyy" ng-model="form.tanggal_meninggal" ng-disabled="is_view"/>
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                            </div>                                        
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Tempat Lahir</label>
+                        <div class="col-sm-8">
+                            <ui-select ng-model="form.tempat_lahir" theme="bootstrap" class="w-100" ng-disabled="is_view">
+                                <ui-select-match placeholder="Pilih Tempat Lahir">
+                                    {{$select.selected.name}}
+                                </ui-select-match>
+                                <ui-select-choices position="down" repeat="val in listReg | filter : $select.search">
+                                    {{val.name}}
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Tanggal Lahir</label>
+                        <div class="col-sm-8">
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control form-control-sm" ng-click="toggle($event, 'tanggal_lahir')"  is-open="opened.tanggal_lahir" uib-datepicker-popup="dd-MM-yyyy" ng-model="form.tanggal_lahir" ng-disabled="is_view"/>
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                            </div>                                        
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" ng-if="form.hubungan != 'Orang Tua'">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Pendidikan</label>
+                        <div class="col-sm-8">
+                            <ui-select ng-model="form.pendidikan" theme="bootstrap" class="w-100" ng-disabled="is_view">
+                                <ui-select-match placeholder="Pilih Pendidikan">
+                                    {{$select.selected.nama}}
+                                </ui-select-match>
+                                <ui-select-choices position="down" repeat="val in listPdk | filter : $select.search">
+                                    {{val.nama}}
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Pekerjaan</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.pekerjaan" ng-disabled="is_view" placeholder="Masukkan Pekerjaan" />
+                        </div>
+                    </div>
+                </div>                
+                <div class="col-sm-12" ng-if="form.hubungan == 'Anak'">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Akta Anak</label>
+                        <div class="col-sm-8">
+                            <input accept="application/pdf" base-sixty-four-input="" ng-model="form.file_akta" type="file"/>
+                            <a class="btn btn-primary btn-sm" href="{{form.filepath_akta}}" ng-if="!!form.nama_fileakta" style="margin-top: 10px;">
+                                Download File
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" ng-if="form.hubungan == 'Suami' || form.hubungan == 'Istri'">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Akta Nikah</label>
+                        <div class="col-sm-8">
+                            <input accept="application/pdf" base-sixty-four-input="" ng-model="form.file_aktanikah" type="file"/>
+                            <a class="btn btn-primary btn-sm" href="{{form.filepath_aktanikah}}" ng-if="!!form.nama_filenikah" style="margin-top: 10px;">
+                                Download File Akta Nikah
+                            </a>
+                        </div>
+                    </div>
+                </div><div class="col-sm-12" ng-if="form.hubungan == 'Suami' && form.status == 'Cerai' || form.hubungan == 'Istri' && form.status == 'Cerai' ">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Akta Cerai</label>
+                        <div class="col-sm-8">
+                            <input accept="application/pdf" base-sixty-four-input="" ng-model="form.file_aktacerai" type="file"/>
+                            <a class="btn btn-primary btn-sm" href="{{form.filepath_aktacerai}}" ng-if="!!form.nama_filecerai" style="margin-top: 10px;">
+                                Download File Akta Cerai
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="btn-group pull-right" role="group">
+        <button class="btn btn-danger btn-sm" ng-click="tutup()" type="button">
+            Tutup
+        </button>
+        <button class="btn btn-info btn-sm" ng-click="save()" button-spinner="loading" ng-disabled="loading" type="button">
+            Simpan
+        </button>   
+    </div> 
+</div>

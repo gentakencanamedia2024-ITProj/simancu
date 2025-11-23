@@ -1,0 +1,78 @@
+<div class="row">
+    <div class="col-md-12" style="margin-bottom: 10px;">
+        <div class="float-right">
+            <button class="btn btn-primary btn-sm" ng-click="modalHukuman(true,{})" ng-hide="is_view" ng-if="user.akses.r_hukuman_create">
+                Tambah Riwayat Pembinaan
+            </button>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>
+                                No
+                            </th>
+                            <th>
+                                Jenis Pembinaan
+                            </th>
+                            <th>
+                                Masa Pembinaan
+                            </th>
+                            <th>
+                                Tingkat
+                            </th>
+                            <th>
+                                Tanggal SK
+                            </th>
+                            <th style="width: 110px;">
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="val in list_r_hukuman">
+                            <td align="left">
+                                {{$index + 1}}
+                            </td>
+                            <td>
+                                {{val.m_hukuman_id}}
+                            </td>
+                            <td>
+                                <span ng-if="val.is_selama_karyawan == '1'"> Selama Jadi Karyawan</span>
+                                <span ng-if="val.is_selama_karyawan == '0'"> {{val.tanggal_mulai | date : "dd MMM yyyy"}} - {{val.tanggal_selesai | date : "dd MMM yyyy"}}</span>
+                            </td>
+                            <td>
+                                {{val.tingkat}}
+                            </td>
+                            <td>
+                                {{val.tanggal_sk | date : "dd MMM yyyy"}}
+                            </td>
+                            <td style="text-align: right;">
+                                <div class="btn-group" role="group">
+                                    <a class="btn btn-success btn-table btn-sm" ng-if="val.available_file == '1'" href="{{val.filepath_index}}" target="_blank" title="Download File Pembinaan">
+                                        <i class="fa fa-file-pdf-o">
+                                        </i>
+                                    </a>
+                                    <button class="btn btn-primary btn-table btn-sm" ng-click="modalHukuman(false,val)" ng-hide="is_view" title="Edit" ng-if="user.akses.r_hukuman_update">
+                                        <i class="fa fa-pencil">
+                                        </i>
+                                    </button>
+                                    <button class="btn btn-danger btn-table btn-sm" ng-click="trash_hukuman(val.id, val.karyawan_id);" ng-hide="is_view" title="Delete" ng-if="user.akses.r_hukuman_delete">
+                                        <i class="fa fa-trash">
+                                        </i>
+                                    </button>
+                                    <!-- <a class="btn btn-success btn-table" href="{{v.filePath}}" ng-if="!!v.file" target="_blank" title="Download File">
+                                        <i class="fa fa-file-pdf-o">
+                                        </i>
+                                    </a> -->
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+<div class="modal-header">
+    <h4 class="modal-title">
+        Riwayat Penghargaan
+    </h4>
+</div>
+<div class="modal-body">
+    <form class="form-horizontal form-validation" name="landaform" novalidate="">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Nomor Registrasi</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.no_register" ng-disabled="is_view" placeholder="Nomor Registrasi" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Nama Penghargaan</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.nama_penghargaan" ng-disabled="is_view" placeholder="Nama Penghargaan" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Tanggal Pemberian</label>
+                        <div class="col-sm-8">
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control form-control-sm" ng-click="toggle($event, 'tanggal_pemberian')"  is-open="opened.tanggal_pemberian" uib-datepicker-popup="dd-MM-yyyy" ng-model="form.tanggal_pemberian" ng-disabled="is_view"/>
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                            </div>                                        
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Keterangan</label>
+                        <div class="col-sm-8">
+                            <textarea type="text" class="form-control form-control-sm" ng-model="form.keterangan" ng-disabled="is_view" placeholder="Keterangan" ></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">File</label>
+                        <div class="col-sm-8">
+                            <input accept="application/pdf" base-sixty-four-input="" ng-model="form.file_penghargaan" type="file"/>
+                            <a class="btn btn-primary btn-sm" href="{{form.filepath_penghargaan}}" ng-if="!!form.nama_file" style="margin-top: 10px;">
+                                Download File
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="btn-group pull-right" role="group">
+        <button class="btn btn-danger btn-sm" ng-click="tutup()" type="button">
+            Tutup
+        </button>
+        <button class="btn btn-info btn-sm" ng-click="save()" button-spinner="loading" ng-disabled="loading" type="button">
+            Simpan
+        </button>
+    </div>
+</div>

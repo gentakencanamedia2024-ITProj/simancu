@@ -1,0 +1,73 @@
+<div class="col-md-12">
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Pilih Jabatan
+                </label>
+                <div class="col-sm-8">
+                    <ui-select class="w-100" ng-change="showjob(form.jabatan_id)" ng-disabled="is_view" ng-model="form.jabatan_id" theme="bootstrap">
+                        <ui-select-match placeholder="Pilih Jabatan">
+                            {{$select.selected.nama}}
+                        </ui-select-match>
+                        <ui-select-choices position="down" repeat="val in listJabatan | filter : $select.search">
+                            {{val.nama}}
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Pencapaian
+                </label>
+                <div class="col-sm-8">
+                    <div class="input-group input-group-sm">
+                        <input class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.total_bulan" type="text" ui-number-mask="0"/>
+                        <span class="input-group-text" id="basic-addon2">
+                            Bulan
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Alasan
+                </label>
+                <div class="col-sm-8">
+                    <textarea class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.alasan" style="min-height: 70px;" type="text">
+                    </textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-12">
+    <div class="row">
+        <div class="col-md-12">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>
+                            Jobdesk
+                        </th>
+                        <th>
+                            Kualifikasi
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="val in listjobdesk">
+                        <td>
+                            {{val.keterangan}}
+                        </td>
+                        <td>
+                            {{val.nama_pelatihan}}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

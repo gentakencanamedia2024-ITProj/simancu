@@ -1,0 +1,161 @@
+<style type="text/css">
+    th, td{
+    padding:5px;
+    color:black;
+    border: 1px solid #2f2f2f;
+    border-width: thin;
+    vertical-align: middle;
+    font-size: 12px;
+    font-family : Arial, Helvetica, sans-serif;
+    }
+    .align-left{
+    text-align: left;
+    }
+    .align-center{
+    text-align: center;
+    }
+    .align-right{
+    text-align: right;
+    }
+    .l_title{
+    font-family : Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    text-align: center;
+    margin: 0px;
+    }
+    .ket_gd{
+    margin: 0px;
+    font-size: 12px;
+    font-family : Arial, Helvetica, sans-serif;
+    text-align: center;
+    }
+    h4{
+        font-size: 14px;
+    }
+</style>
+<div class="card-body" id="print">
+    <div align="left">
+        <div class="row">
+            <div class="col-md-12">
+                <br/>
+                <center>
+                    <div>
+                        <h4 class="l_title">
+                            Laporan Penilaian
+                        </h4>
+                        <p class="ket_gd">
+                            Sub Bagian : {{nama_sub_bagian}}
+                        </p>
+                        <p class="ket_gd">
+                            Karyawan : {{ nama_karyawan }}
+                        </p>
+                        <p class="ket_gd">
+                            Periode : {{ periode }}
+                        </p>
+                        <p class="ket_gd">
+                            Dicetak Oleh : {{ user.nama }}
+                        </p>
+                        <p class="ket_gd">
+                            Dicetak Pada : {{ "now"|date("d/m/Y") }}
+                        </p>
+                    </div>
+                </center><br>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="table-responsive">
+    <table border="1" style="border-collapse: collapse; width: 100%">
+        <thead>
+            <tr>
+                <th rowspan="2">
+                    Nama Karyawan
+                </th>
+                <th rowspan="2">
+                    Jabatan
+                </th>
+                <th rowspan="2">
+                    Sub Bagian
+                </th>
+                <th rowspan="2">
+                    Periode
+                </th>
+                <th rowspan="2">
+                    Dinilai Oleh
+                </th>
+                <th class="text-center" colspan="4">
+                    Performa Kerja
+                </th>
+                <th rowspan="2">
+                    Total
+                </th>
+            </tr>
+            <tr>
+                <th class="text-center">
+                    Rencana Kerja
+                </th>
+                <th class="text-center">
+                    Bobot
+                </th>
+                <th class="text-center">
+                    Nilai
+                </th>
+                <th class="text-center">
+                    Subtotal
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {%for key, val in data%}
+            <tr>
+                <td class="align-left" rowspan="{{val.rowspan}}">
+                    {{val.nama}}
+                </td>
+                <td class="align-left" rowspan="{{val.rowspan}}">
+                    {{val.nama_jabatannya}}
+                </td>
+                <td class="align-left" rowspan="{{val.rowspan}}">
+                    {{val.nama_sub_bagiannya}}
+                </td>
+                <td class="align-left" rowspan="{{val.rowspan}}">
+                    {{val.periodeawal}} - {{val.periodeakhir}}
+                </td>
+                <td class="align-left" rowspan="{{val.rowspan}}">
+                    {{val.nama_penilai.nama}}
+                </td>
+                <td class="align-center">
+                    {{val.index.keterangan}}
+                </td>
+                <td class="align-center">
+                    {{val.index.bobot}}
+                </td>
+                <td class="align-center">
+                    {{val.index.nilai}}
+                </td>
+                <td class="align-center">
+                    {{val.index.total}}
+                </td>
+                <td class="align-center" rowspan="{{val.rowspan}}">
+                    {{val.total_semua}}
+                </td>
+            </tr>
+            {%for k, v in val.detail_rencana_kerja%}
+            <tr>
+                <td class="align-center">
+                    {{v.keterangan}}
+                </td>
+                <td class="align-center">
+                    {{v.bobot}}
+                </td>
+                <td class="align-center">
+                    {{v.nilai}}
+                </td>
+                <td class="align-center">
+                    {{v.total}}
+                </td>
+            </tr>
+            {%endfor%}
+            {%endfor%}
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,207 @@
+<div class="animated fadeIn">
+    <div ng-controller="lIjin">
+        <div class="card">
+            <div class="card-header">
+                <strong>
+                    Laporan Izin
+                </strong>
+            </div>
+            <div class="card-body p-0px">
+                <div class="pl-15px pr-15px">
+                    <div class="row mt-15px">
+                        <div class="col-md-12">
+                            <form name="landaform" novalidate="">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label>Karyawan : </label>
+                                        <div class="form-group">
+                                            <ui-select on-select="default()" ng-model="form.karyawan" theme="bootstrap">
+                                                <ui-select-match placeholder="Cari Berdarkan Karyawan">
+                                                    {{$select.selected.nama}}
+                                                </ui-select-match>
+                                                <ui-select-choices position="down" refresh="cariKaryawan($select.search)" repeat="vals in listKaryawan | filter : $select.search">
+                                                    {{vals.nama}}
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <!-- -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Bagian : </label>
+                                        <div class="form-group">
+                                            <ui-select on-select="default()" class="ui-select-sm ui-select-container" ng-disabled="is_view" ng-model="form.sub_bagian" theme="bootstrap">
+                                                <ui-select-match placeholder="Pilih Sub Bagian">
+                                                    {{ $select.selected.nama }}
+                                                </ui-select-match>
+                                                <ui-select-choices position="down" repeat="val in listBagian | filter : $select.search">
+                                                    {{ val.nama }}
+                                                </ui-select-choices>
+                                            </ui-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <label>Tipe Ijin : </label>
+                                        <div class="form-group">
+                                            <select class="form-control form-control-sm" ng-model="form.tipe_ijin">
+                                                <option value="">Semua Tipe</option>
+                                                <option value="Cuti">Cuti</option>
+                                                <option value="Terlambat">Terlambat</option>
+                                                <option value="Sakit">Sakit</option>
+                                                <option value="Pulang Lebih Awal">Pulang Lebih Awal</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        Periode Tanggal Mulai :
+                                        <div class="input-group input-group-sm">
+                                            <div class="input-group-append">
+                                                <span class="input-group-text">
+                                                    <div class="form-check form-check-inline mr-1">
+                                                        <input ng-click="default()" class="form-check-input" type="checkbox" id="gunakan" value="true" ng-model="form.allPeriode"/>
+                                                        <label class="form-check-label" for="gunakan">All Periode</label>
+                                                    </div>
+                                                </span>
+                                            </div>
+                                            <input class="form-control form-control-sm" date-range-picker ng-model="form.periode" options="dateRangeOptions" required="" type="text" ng-disabled="form.allPeriode">
+                                            <!-- <input ng-disabled="form.allPeriode" class="form-control form-control-sm" datepicker-mode="'year'" datepicker-options="{minMode: 'month'}" is-open="opened.tgl" ng-change="clearData()" ng-click="toggle($event, 'tgl')" ng-model="form.tahun" placeholder="Periode" type="text" uib-datepicker-popup="MMMM yyyy"/> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12" style="text-align: center;padding-bottom: 10px;">
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" ng-click="view(0, 0)">
+                                                <i class="fa fa-search">
+                                                </i>
+                                                Tampilkan
+                                            </button>
+                                            <button class="btn btn-secondary btn-sm" ng-click="reset()  ">
+                                                <i class="fa fa-refresh">
+                                                </i>
+                                                Reset
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card" ng-show="tampilkan">
+            <div class="card-header card-header-white">
+                <div class="btn-group pull-right">
+                    <button class="btn btn-outline-primary btn-sm pull-right" ng-click="view(1, 0)">
+                        <i class="fa fa-file">
+                        </i>
+                        Excel
+                    </button>
+                    <button class="btn btn-outline-primary btn-sm pull-right" ng-click="view(0, 1)">
+                        <i class="fa fa-print">
+                        </i>
+                        Print
+                    </button>
+                </div>
+            </div>
+            <div class="card-body" id="print">
+                <div align="left">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <br/>
+                            <center>
+                                <h2 class="header-laporan">
+                                    LAPORAN IZIN
+                                </h2>
+                                <p class="mb-0">Sub bagian : {{ form.sub_bagian.nama || 'Semua Sub Bagian' }}</p>
+                                <p class="mb-0">Karyawan : {{ form.karyawan.nama || 'Semua Karyawan' }}</p>
+                                <p class="mb-0">Periode : <span ng-if="form.allPeriode">Semua Periode</span> <span ng-if="!form.allPeriode">{{startDate}} s/d {{endDate}}</span> </p>
+                                <p class="mb-0">Tipe : {{ form.tipe_ijin || 'Semua Tipe' }}</p>
+                            </center>
+                            <div class="table-responsive mt-3">
+                                <table border="1" class="table table-striped table-hover table-bordered table-print">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2">
+                                                Nama Karyawan
+                                            </th>
+                                            <th rowspan="2">
+                                                Jabatan
+                                            </th>
+                                            <th rowspan="2">
+                                                Sub Bagian
+                                            </th>
+                                            <th class="text-center" colspan="5">
+                                                Riwayat Izin
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-center">
+                                                Tipe
+                                            </th>
+                                            <th class="text-center">
+                                                Periode
+                                            </th>
+                                            <th class="text-center">
+                                                Keterangan
+                                            </th>
+                                            <th class="text-center" ng-if="form.tipe_ijin == 'Cuti'">
+                                                Nama Cuti
+                                            </th>
+                                            <th class="text-center" ng-if="form.tipe_ijin == 'Terlambat'">
+                                                Jam
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody ng-repeat="val in data">
+                                        <tr>
+                                            <td class="align-left" rowspan="{{val.rowspan}}">
+                                                {{val.nama}}
+                                            </td>
+                                            <td class="align-left" rowspan="{{val.rowspan}}">
+                                                {{val.nama_jabatannya}}
+                                            </td>
+                                            <td class="align-left" rowspan="{{val.rowspan}}">
+                                                {{val.nama_sub_bagiannya}}
+                                            </td>
+                                            <td class="align-center">
+                                                {{val.index.tipe_ijin}}
+                                            </td>
+                                            <td class="align-center">
+                                                {{val.index.tgl_mulai_ijin}} <span style="font-weight: bold;">s/d</span> {{val.index.tgl_selesai_ijin}}
+                                            </td>
+                                            <td class="align-center">
+                                                {{val.index.ket_ijin}}
+                                            </td>
+                                            <td class="align-center" ng-if="form.tipe_ijin == 'Cuti'">
+                                                {{val.index.nama_cuti}}
+                                            </td>
+                                            <td class="align-center" ng-if="form.tipe_ijin == 'Terlambat'">
+                                                {{val.index.jam}}
+                                            </td>
+                                        </tr>
+                                        <tr ng-repeat="v in val.detail">
+                                            <td class="align-center">
+                                                {{v.tipe_ijin}}
+                                            </td>
+                                            <td class="align-center">
+                                                {{v.tgl_mulai_ijin}} <span style="font-weight: bold;">s/d</span> {{v.tgl_selesai_ijin}}
+                                            </td>
+                                            <td class="align-center">
+                                                {{v.ket_ijin}}
+                                            </td>
+                                            <td class="align-center" ng-if="form.tipe_ijin == 'Cuti'">
+                                                {{v.nama_cuti}}
+                                            </td>
+                                            <td class="align-center" ng-if="form.tipe_ijin == 'Terlambat'">
+                                                {{v.jam}}
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

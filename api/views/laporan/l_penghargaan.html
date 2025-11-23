@@ -1,0 +1,131 @@
+<style type="text/css">
+    th, td{
+    padding:5px;
+    color:black;
+    border: 1px solid #2f2f2f;
+    border-width: thin;
+    vertical-align: middle;
+    font-size: 12px;
+    font-family : Arial, Helvetica, sans-serif;
+    }
+    .align-left{
+    text-align: left;
+    }
+    .align-center{
+    text-align: center;
+    }
+    .align-right{
+    text-align: right;
+    }
+    .l_title{
+    font-family : Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    text-align: center;
+    margin: 0px;
+    }
+    .ket_gd{
+    margin: 0px;
+    font-size: 12px;
+    font-family : Arial, Helvetica, sans-serif;
+    text-align: center;
+    }
+    h4{
+        font-size: 14px;
+    }
+</style>
+<div class="card-body" id="print">
+    <div align="left">
+        <div class="row">
+            <div class="col-md-12">
+                <br/>
+                <center>
+                    <div>
+                        <h4 class="l_title">
+                            Laporan Riwayat Penghargaan
+                        </h4>
+                        <p class="ket_gd">
+                            Sub Bagian : {{nama_sub_bagian}}
+                        </p>
+                        <p class="ket_gd">
+                            Karyawan : {{ nama_karyawan }}
+                        </p>
+                        <p class="ket_gd">
+                            Periode : {{ periode }}
+                        </p>
+                        <p class="ket_gd">
+                            Dicetak Oleh : {{ user.nama }}
+                        </p>
+                        <p class="ket_gd">
+                            Dicetak Pada : {{ "now"|date("d/m/Y") }}
+                        </p>
+                    </div>
+                </center><br>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="table-responsive">
+    <table border="1" style="border-collapse: collapse; width: 100%">
+        <thead>
+            <tr>
+                <th rowspan="2">
+                    Nama Karyawan
+                </th>
+                <th class="text-center" colspan="4">
+                    Riwayat Penghargaan
+                </th>
+            </tr>
+            <tr>
+                <th class="text-center">
+                    Nama Penghargaan
+                </th>
+                <th class="text-center">
+                    Tanggal Pemberian
+                </th>
+                <th class="text-center">
+                    Sub Bagian
+                </th>
+                <th class="text-center">
+                    Keterangan
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {%for key, val in data%}
+            <tr>
+                <td class="align-left" rowspan="{{val.rowspan}}">
+                    {{val.nama}}
+                </td>
+                <td class="align-center">
+                    {{val.index.nama_penghargaan}}
+                </td>
+                <td class="align-center">
+                    {{val.index.tanggal_pemberian}}
+                </td>
+                <td class="align-center">
+                    {{val.index.sub_bagian}}
+                </td>
+                <td class="align-center">
+                    {{val.index.keterangan}}
+                </td>
+            </tr>
+            {%for k, v in val.detail%}
+            <tr>
+                <td class="align-center">
+                    {{v.nama_penghargaan}}
+                </td>
+                <td class="align-center">
+                    {{v.tanggal_pemberian}}
+                </td>
+                <td class="align-center">
+                    {{v.sub_bagian}}
+                </td>
+                <td class="align-center">
+                    {{v.keterangan}}
+                </td>
+            </tr>
+            {%endfor%}
+            {%endfor%}
+        </tbody>
+    </table>
+</div>

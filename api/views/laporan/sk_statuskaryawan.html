@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>
+        Surat Keputusan
+    </title>
+    <link href="../../library/bootstrap3/bootstrap.css" rel="stylesheet" />
+    <style type="text/css">
+        th,
+        table {
+            border: none !important;
+        }
+        
+        @media only screen {
+            body {
+                display: none;
+            }
+            .table>thead>tr>th,
+            .table>tbody>tr>th,
+            .table>tfoot>tr>th,
+            .table>thead>tr>td,
+            .table>tbody>tr>td,
+            .table>tfoot>tr>td {
+                border: none;
+            }
+        }
+        
+        @media print {
+            .table>thead>tr>th,
+            .table>tbody>tr>th,
+            .table>tfoot>tr>th,
+            .table>thead>tr>td,
+            .table>tbody>tr>td,
+            .table>tfoot>tr>td {
+                border: none;
+            }
+        }
+    </style>
+</head>
+{%for key, val in data%}
+<div class="container" style="margin-top: 110px;">
+    <table class="table">
+        <thead>
+            <tr>
+                <th style="text-align: center;vertical-align: middle;padding: 0px;margin: 0px;" width="10%">
+                    <h4 style="font-weight: bold;text-decoration: underline;font-size: 14px;">
+                        SURAT KEPUTUSAN
+                    </h4>
+                    <h5 style="font-weight: bold;line-height: 0px;font-size: 11px;">
+                        Nomor : {{val.no_sk}}
+                    </h5>
+                </th>
+            </tr>
+        </thead>
+    </table>
+</div>
+<div class="container" style="margin-top: -10px;">
+    <table class="table">
+        <thead>
+            <tr>
+                <th style="text-align: center;vertical-align: middle;padding: 0px;margin: 0px;" width="100%">
+                    <h5 style="font-weight: bold;line-height: 15px;font-size: 11px;">
+                        <span style="letter-spacing: 8px;">TENTANG</span> <br> <span style="letter-spacing: 1px;">PENGANGKATAN KARYAWAN</span>
+                    </h5>
+                </th>
+            </tr>
+        </thead>
+    </table>
+    <table class="table" style="margin-top: -20px;">
+        <tr style="font-size: 11px;">
+            <td style="padding: 5px 0px;padding-left:20px;font-weight: bold;" width="15%">
+                Menimbang
+            </td>
+            <td style="padding: 5px 0px;text-align: center;font-weight: bold;" width="5%">
+                :
+            </td>
+            <td style="padding: 5px 0px;" width="80%">
+                <div style="width: 2%;display: inline-block;vertical-align: top;">a. </div>
+                <div style="width: 97%;display: inline-block;">Berdasarkan penilaian dan prestasi kerja selama periode yang telah ditentukan</div>
+                <br>
+                <div style="width: 2%;display: inline-block;vertical-align: top;">b. </div>
+                <div style="width: 97%;display: inline-block;">Berpedoman pada Peraturan Lembaga dan ketentuan yang berlaku</div>
+                <br>
+                <div style="width: 2%;display: inline-block;vertical-align: top;">c. </div>
+                <div style="width: 97%;display: inline-block;">Untuk mendorong performance kerja yang lebih baik</div>
+            </td>
+        </tr>
+        <tr style="font-size: 11px;">
+            <td style="padding: 5px 0px;padding-left:20px;font-weight: bold;" width="15%">
+                Mengingat
+            </td>
+            <td style="padding: 5px 0px;text-align: center;font-weight: bold;" width="5%">
+                :
+            </td>
+            <td style="padding: 5px 0px;" width="80%">
+                <div style="width: 2%;display: inline-block;vertical-align: top;">a. </div>
+                <div style="width: 97%;display: inline-block;">Pendelegasian keputusan Pimpinan Kopdit CUSAWIRAN kepada Pimpinan Departemen Sumber Daya Manusia</div>
+                <br>
+                <div style="width: 2%;display: inline-block;vertical-align: top;">b. </div>
+                <div style="width: 97%;display: inline-block;">Pedoman Ketenagakerjaan Kopdit CUSAWIRAN Bab II pasal 3 tentang Status Karyawan</div>
+            </td>
+        </tr>
+    </table>
+    <table class="table">
+        <thead>
+            <tr>
+                <th style="text-align: center;vertical-align: middle;padding: 0px;margin: 0px;" width="10%">
+                    <h4 style="font-weight: bold;font-size: 14px;">
+                        MEMUTUSKAN
+                    </h4>
+                </th>
+            </tr>
+        </thead>
+    </table>
+    <table class="table" style="margin-top: -20px;">
+        <tr style="font-size: 11px;">
+            <td style="padding: 5px 0px;padding-left:20px;font-weight: bold;" width="15%">
+                MENETAPKAN
+            </td>
+            <td style="padding: 5px 0px;text-align: center;font-weight: bold;" width="5%">
+                :
+            </td>
+            <td style="padding: 5px 0px;" width="80%">
+
+            </td>
+        </tr>
+        <tr style="font-size: 11px;">
+            <td style="padding: 5px 0px;padding-left:20px;font-weight: normal;" width="15%">
+                Pertama
+            </td>
+            <td style="padding: 5px 0px;text-align: center;font-weight: bold;" width="5%">
+                :
+            </td>
+            <td style="padding: 5px 0px;" width="80%">
+                <div style="width: 100%;display: inline-block;vertical-align: top;"><span style="font-weight: bold;">Mengangkat</span> seseorang yang namanya tersebut dibawah ini :</div>
+                <br>
+                <div style="width: 25%;display: inline-block;vertical-align: top;">Nama</div>
+                <div style="width: 2%;display: inline-block;vertical-align: top;">:</div>
+                <div style="width: 70%;display: inline-block;">{{val.nama}}</div>
+                <br>
+                <div style="width: 25%;display: inline-block;vertical-align: top;">Tempat/Tgl Lahir</div>
+                <div style="width: 2%;display: inline-block;vertical-align: top;">:</div>
+                <div style="width: 70%;display: inline-block;">{{val.tempat_lahir}} / {{val.tgl_lahir}}</div>
+                <br>
+                <div style="width: 25%;display: inline-block;vertical-align: top;">Jenis Kelamin</div>
+                <div style="width: 2%;display: inline-block;vertical-align: top;">:</div>
+                <div style="width: 70%;display: inline-block;">{{val.jenkel}}</div>
+                <br>
+                <div style="width: 25%;display: inline-block;vertical-align: top;">Pendidikan Terakhir</div>
+                <div style="width: 2%;display: inline-block;vertical-align: top;">:</div>
+                <div style="width: 70%;display: inline-block;">{{val.pendidikan_terakhir}}</div>
+                <br>
+                <div style="width: 25%;display: inline-block;vertical-align: top;">Untuk diangkat sebagai</div>
+                <div style="width: 2%;display: inline-block;vertical-align: top;">:</div>
+                <div style="width: 70%;display: inline-block;font-weight: bold;">{{val.status_karyawan}}</div>
+                <br>
+                <div style="width: 25%;display: inline-block;vertical-align: top;">Terhitung Mulai tgl</div>
+                <div style="width: 2%;display: inline-block;vertical-align: top;">:</div>
+                <div style="width: 70%;display: inline-block;">{{val.tgl_mulai}}</div>
+            </td>
+        </tr>
+        <tr style="font-size: 11px;">
+            <td style="padding: 5px 0px;padding-left:20px;font-weight: normal;" width="15%">
+                Kedua
+            </td>
+            <td style="padding: 5px 0px;text-align: center;font-weight: bold;" width="5%">
+                :
+            </td>
+            <td style="padding: 5px 0px;" width="80%">
+                <div style="width: 25%;display: inline-block;vertical-align: top;">NIK</div>
+                <div style="width: 2%;display: inline-block;vertical-align: top;">:</div>
+                <div style="width: 70%;display: inline-block;">{{val.nik}}</div>
+            </td>
+        </tr>
+        <tr style="font-size: 11px;">
+            <td style="padding: 5px 0px;padding-left:20px;font-weight: normal;" width="15%">
+                Ketiga
+            </td>
+            <td style="padding: 5px 0px;text-align: center;font-weight: bold;" width="5%">
+                :
+            </td>
+            <td style="padding: 5px 0px;" width="80%">
+                <div style="width: 100%;display: inline-block;vertical-align: top;">
+                    Hak dan Kewajiban lainnya ditetapkan dalam Peraturan Perusahaan yang wajib untuk ditaati.
+                </div>
+            </td>
+        </tr>
+        <tr style="font-size: 11px;">
+            <td style="padding: 5px 0px;padding-left:20px;font-weight: normal;" width="15%">
+                Keempat
+            </td>
+            <td style="padding: 5px 0px;text-align: center;font-weight: bold;" width="5%">
+                :
+            </td>
+            <td style="padding: 5px 0px;" width="80%">
+                <div style="width: 100%;display: inline-block;vertical-align: top;">
+                    Berdasarkan hasil evaluasi kinerja dan kepribadian karyawan, maka Manager berhak memberhentikan, menurunkan status atau memperpanjang masa kerja dengan status yang sama atau kejenjang berikutnya.
+                </div>
+            </td>
+        </tr>
+        <tr style="font-size: 11px;">
+            <td style="padding: 5px 0px;padding-left:20px;font-weight: normal;" width="15%">
+                Kelima
+            </td>
+            <td style="padding: 5px 0px;text-align: center;font-weight: bold;" width="5%">
+                :
+            </td>
+            <td style="padding: 5px 0px;" width="80%">
+                <div style="width: 100%;display: inline-block;vertical-align: top;">
+                    Apabila di kemudian hari ternyata terdapat kekeliruan dalam keputusan ini akan diadakan perbaikan dan perhitungan kembali sebagaimana mestinya.
+                </div>
+            </td>
+        </tr>
+        <tr style="font-size: 11px;">
+            <td style="padding: 5px 0px;padding-left:20px;font-weight: normal;" width="15%">
+                Keenam
+            </td>
+            <td style="padding: 5px 0px;text-align: center;font-weight: bold;" width="5%">
+                :
+            </td>
+            <td style="padding: 5px 0px;" width="80%">
+                <div style="width: 100%;display: inline-block;vertical-align: top;">
+                    Surat Keputusan ini berlaku surut sejak tanggal peningkatan status karyawan secara reguler ditetapkan sampai dengan terbitnya Surat Keputusan baru yang mengganti Surat Keputusan ini.
+                </div>
+            </td>
+        </tr>
+
+    </table>
+    <table class="table" style="margin-top: -20px;">
+        <tr style="font-size: 11px;">
+            <td style="padding: 5px 0px;padding-left:20px;font-weight: normal;" width="15%">
+                Tembusan
+            </td>
+            <td style="padding: 5px 0px;text-align: center;font-weight: bold;" width="5%">
+                :
+            </td>
+            <td style="padding: 5px 0px;" width="80%">
+                <div style="width: 100%;display: inline-block;vertical-align: top;">
+                    1. Yth. Manager
+                </div>
+            </td>
+        </tr>
+
+    </table>
+    <table class="table" style="margin-top: -20px;">
+        <tr style="font-size: 11px;">
+            <td style="padding: 5px 0px;padding-left:20px;font-weight: bold;" width="73%">
+
+            </td>
+            <td style="padding: 5px 0px;text-align: left;font-weight: bold;" width="30%">
+                <div style="width: 100%;">Ditetapkan di :</div>
+                <div style="width: 100%;">Pada tanggal :</div>
+                <div style="width: 100%;"> </div><br><br><br><br>
+                <div style="width: 100%;text-align: center;text-decoration: underline;font-weight: bold;">Diah Widiastuti</div>
+                <div style="width: 100%;text-align: center;font-weight: bold;">PD SDM</div>
+            </td>
+        </tr>
+
+    </table>
+</div>
+{%endfor%}
+
+</html>

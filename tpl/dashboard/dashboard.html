@@ -1,0 +1,375 @@
+<div class="animated fadeIn">
+    <div class="row" ng-controller="dashboardCtrl">
+        <div class="col-sm-12" ng-if="user.type == 'karyawan'">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <div class="form-group row">
+                                <div class="col-sm-12">
+                                    <div style="overflow: hidden;background-color: rgba(0, 0, 0, 0);">
+                                        <img class="img img-responsive img-produk img-thumbnail" id="foto" ng-if="user.foto" ng-src="img/karyawan_pasfoto/{{user.id }}/{{user.foto}}"/>
+                                        <img class="img img-responsive img-produk img-thumbnail" id="foto" ng-if="!user.foto" ng-src="img/karyawan_pasfoto/default.png"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>
+                                        Data Profile
+                                    </h5>
+                                    <hr>
+                                    </hr>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label-sm">
+                                            NIP
+                                        </label>
+                                        <div class="col-sm-9">
+                                            <input class="form-control form-control-sm" ng-disabled="true" ng-model="user.nip" type="text"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label-sm">
+                                            Nama
+                                        </label>
+                                        <div class="col-sm-9">
+                                            <input class="form-control form-control-sm" ng-disabled="true" ng-model="user.nama" type="text"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label-sm" style="padding-right: 0px;">
+                                            Lama Bekerja
+                                        </label>
+                                        <div class="col-sm-9" ng-repeat="li in lamaKerja">
+                                            <span class="badge badge-info cs-label">{{li.tahun}}</span> - 
+                                            <span class="badge badge-info cs-label">{{li.bulan}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label-sm">
+                                            Sub Bagian
+                                        </label>
+                                        <div class="col-sm-9">
+                                            <input class="form-control form-control-sm" ng-disabled="true" ng-model="user.nama_sub" type="text"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label-sm">
+                                            Jabatan
+                                        </label>
+                                        <div class="col-sm-9">
+                                            <input class="form-control form-control-sm" ng-disabled="true" ng-model="user.nama_jabatan" type="text"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12" style="margin-top: 3rem;">
+                                    <h5>
+                                        Data Perizinan
+                                    </h5>
+                                    <hr>
+                                    </hr>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="alert alert-info mt-2" role="alert">
+                                        <h6 class="alert-heading">
+                                            <i class="fa fa-edit">
+                                            </i>
+                                            Sisa Cuti
+                                        </h6>
+                                        <hr>
+                                        </hr>
+                                        <div>
+                                            <ul>
+                                                <li ng-repeat="li in listCuti">
+                                                    {{li.nama}} : {{li.sisa_cuti}} Hari
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="alert alert-warning mt-2" role="alert">
+                                        <h6 class="alert-heading">
+                                            <i class="fa fa-calendar">
+                                            </i>
+                                            Perizinan Bulan {{bulan}}
+                                        </h6>
+                                        <hr>
+                                        </hr>
+                                        <ul>
+                                            <li ng-repeat="li in listizin">
+                                                {{li.nama}} : {{li.total}} X
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12" ng-if="user.type == 'admin'" style="margin-bottom: 0px;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <strong>
+                                Informasi Karyawan Masuk - Keluar
+                            </strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-5">
+                             <div class="input-group input-group-sm">
+                                            <div class="input-group-append">
+                                                <span class="input-group-text">
+                                                    <div class="form-check form-check-inline mr-1">
+                                                        <input ng-click="default()" class="form-check-input" type="checkbox" id="gunakan" value="true" ng-model="form.allPeriode"/>
+                                                        <label class="form-check-label" for="gunakan">All Periode</label>
+                                                    </div>
+                                                </span>
+                                            </div>
+                                            <input class="form-control form-control-sm" date-range-picker="" ng-model="form.periode_masuk" options="optionDate0" required="" type="text" ng-disabled="form.allPeriode">
+                                        </div>
+                        </div>
+                    </div>
+                    <div id="chart-1" zc-height="300" zc-json="chartMasukKeluar" zc-width="100%" zingchart="">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12" ng-if="user.type == 'admin'" style="margin-bottom: 10px;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <strong>
+                                Izin Tidak Menggunakan Cuti
+                            </strong>
+                        </div>
+                        <!-- <div class="col-sm-6">
+                            <div class="input-group input-group-sm">
+                                <input class="form-control form-control-sm" date-range-picker="" ng-disabled="is_view" ng-model="form.periode" options="optionDate1" required="" type="text">
+                                    <span class="input-group-text" id="basic-addon2">
+                                        <i aria-hidden="true" class="fa fa-calendar">
+                                        </i>
+                                    </span>
+                                </input>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-12 col-form-label-sm ">
+                                    Type :
+                                </label>
+                                <div class="col-sm-12">
+                                    <select class="form-control form-control-sm" ng-model="form.type_tidak_cuti" ng-change="getJumlahSakit()">
+                                        <option value="">
+                                            Semua
+                                        </option>
+                                        <option value="Pulang Lebih Awal">
+                                            Pulang Lebih Awal
+                                        </option>
+                                        <option value="Terlambat">
+                                            Terlambat
+                                        </option>
+                                        <option value="Sakit">
+                                            Sakit
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-12 col-form-label-sm ">
+                                    Periode :
+                                </label>
+                                <div class="col-sm-12">
+                                    <div class="input-group input-group-sm">
+                                        <input class="form-control form-control-sm" date-range-picker="" ng-disabled="is_view" ng-model="form.periode" options="optionDate1" required="" type="text">
+                                            <span class="input-group-text" id="basic-addon2">
+                                                <i aria-hidden="true" class="fa fa-calendar">
+                                                </i>
+                                            </span>
+                                        </input>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="chart-5" zc-height="500" zc-json="jumlahSakit" zc-width="100%" zingchart="">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12" ng-if="user.type == 'admin'" style="margin-bottom: 10px;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <strong>
+                                Izin Menggunakan Cuti
+                            </strong>
+                        </div>
+                        <!-- <div class="col-sm-6">
+                            <div class="input-group input-group-sm">
+                                <input class="form-control form-control-sm" date-range-picker="" ng-disabled="is_view" ng-model="form.periode_cuti" options="optionDate2" required="" type="text">
+                                    <span class="input-group-text" id="basic-addon2">
+                                        <i aria-hidden="true" class="fa fa-calendar">
+                                        </i>
+                                    </span>
+                                </input>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-12 col-form-label-sm ">
+                                    Type :
+                                </label>
+                                <div class="col-sm-12">
+                                    <select class="form-control form-control-sm" ng-model="form.type_cuti" ng-change="getJumlahCuti()">
+                                        <option value="">
+                                            Semua
+                                        </option>
+                                        <option  ng-repeat="lc in getCuti" value="{{lc.id}}">
+                                            {{lc.nama}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-12 col-form-label-sm ">
+                                    Periode :
+                                </label>
+                                <div class="col-sm-12">
+                                    <div class="input-group input-group-sm">
+                                        <input class="form-control form-control-sm" date-range-picker="" ng-disabled="is_view" ng-model="form.periode_cuti" options="optionDate2" required="" type="text">
+                                            <span class="input-group-text" id="basic-addon2">
+                                                <i aria-hidden="true" class="fa fa-calendar">
+                                                </i>
+                                            </span>
+                                        </input>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="chart-6" zc-height="500" zc-json="jumlahCuti" zc-width="100%" zingchart="">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12" ng-if="user.type == 'admin'" style="margin-bottom: 10px;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <strong>
+                                Jumlah Sanksi
+                            </strong>
+                        </div>
+                        <!-- <div class="col-sm-6">
+                            <div class="input-group input-group-sm">
+                                <input class="form-control form-control-sm" date-range-picker="" ng-disabled="is_view" ng-model="form.periode_sanksi" options="optionDate3" required="" type="text">
+                                    <span class="input-group-text" id="basic-addon2">
+                                        <i aria-hidden="true" class="fa fa-calendar">
+                                        </i>
+                                    </span>
+                                </input>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-12 col-form-label-sm ">
+                                    Periode :
+                                </label>
+                                <div class="col-sm-12">
+                                    <div class="input-group input-group-sm">
+                                        <input class="form-control form-control-sm" date-range-picker="" ng-disabled="is_view" ng-model="form.periode_sanksi" options="optionDate3" required="" type="text">
+                                            <span class="input-group-text" id="basic-addon2">
+                                                <i aria-hidden="true" class="fa fa-calendar">
+                                                </i>
+                                            </span>
+                                        </input>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="chart-7" zc-height="500" zc-json="jumlahSanksi" zc-width="100%" zingchart="">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12" ng-if="user.type == 'admin'" style="margin-bottom: 10px;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <strong>
+                                Jumlah Pelatihan
+                            </strong>
+                        </div>
+                        <!-- <div class="col-sm-6">
+                            <div class="input-group input-group-sm">
+                                <input class="form-control form-control-sm" date-range-picker="" ng-disabled="is_view" ng-model="form.periode_pelatihan" options="optionDate4" required="" type="text">
+                                    <span class="input-group-text" id="basic-addon2">
+                                        <i aria-hidden="true" class="fa fa-calendar">
+                                        </i>
+                                    </span>
+                                </input>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-12 col-form-label-sm ">
+                                    Periode :
+                                </label>
+                                <div class="col-sm-12">
+                                    <div class="input-group input-group-sm">
+                                        <input class="form-control form-control-sm" date-range-picker="" ng-disabled="is_view" ng-model="form.periode_pelatihan" options="optionDate4" required="" type="text">
+                                            <span class="input-group-text" id="basic-addon2">
+                                                <i aria-hidden="true" class="fa fa-calendar">
+                                                </i>
+                                            </span>
+                                        </input>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="chart-8" zc-height="500" zc-json="jumlahPelatihan" zc-width="100%" zingchart="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

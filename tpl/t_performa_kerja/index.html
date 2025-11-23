@@ -1,0 +1,215 @@
+<div class="animated fadeIn">
+    <div ng-controller="tperformkerjaCtrl">
+        <div class="card" st-pipe="callServer" st-table="displayed" ng-if="!is_edit">
+            <div class="card-header">
+                <strong class="d-md-down-none">Daftar Performa Kerja</strong>
+                <div class="btn-group pull-right mt-5px" role="group">
+                    <button class="btn btn-secondary btn-sm" ng-init="isCollapsed = true" ng-click="isCollapsed = !isCollapsed">
+                        <i class="fa fa-search"></i>
+                        &nbsp;Pencarian
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0px">
+                <div class="pl-15px pr-15px">
+                    <div class="row mt-15px" ng-show="!isCollapsed">
+                        <div class="col-md-12">
+                            <div class="alert alert-secondary">
+                                <form name="landaform" novalidate="">
+                                    <div class="row">
+                                        <div class="col-sm-6 row">
+                                            <div class="col-sm-12">
+                                                <div class="form-group row">
+                                                    <label class="col-sm-4 col-form-label-sm mb-0">Nama Karyawan</label>
+                                                    <div class="col-sm-8">
+                                                        <input st-search="karyawan.nama" class="form-control form-control-sm" placeholder="Cari berdasarkan Nama Karyawan"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 row">
+                                            <div class="col-sm-12">
+                                                <div class="form-group row">
+                                                    <label class="col-sm-4 col-form-label-sm mb-0px">Jabatan</label>
+                                                    <div class="col-sm-8">
+                                                        <select class="form-control form-control-sm" st-search="jabatan_id">
+                                                            <option value="">Semua Jabatan</option>
+                                                            <option ng-repeat="value in listJabatan" ng-value="{{value.id}}">{{value.nama}}</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th width="15%" class="align-left" st-sort="m_jabatan.kode">Nama Karyawan</th>
+                                <th class="align-left" st-sort="m_jabatan.nama">Jabatan</th>
+                                <th class="align-left" st-sort="m_jabatan.nama">Periode</th>
+                                <th width="8%"></th>
+                            </tr>
+                        </thead>
+                        <tbody ng-show="!isLoading">
+                            <tr ng-repeat="row in displayed" ng-dblclick="view(row)">
+                                <td class="align-left">{{ row.nama_karyawan }}</td>
+                                <td class="align-left">{{ row.nama_jabatan }}</td>
+                                <td class="align-left">{{ row.tgl_periode_awal | date }} - {{ row.tgl_periode_akhir | date }}</td>
+                                <td>
+                                    <div class="btn-group pull-right" role="group">
+                                        <button type="button" class="btn btn-info btn-sm" ng-click="view(row)"><i class="fa fa-eye"></i></button>
+                                        <button type="button" class="btn btn-info btn-sm" ng-click="update(row)"  ng-if="user.akses.transaksi_performa_kerja_nilai"><i class="fa fa-pencil"></i>&nbsp Nilai</button>
+                                        <button type="button" class="btn btn-primary fa fa-print" ng-click="print(row);" ng-if="user.akses.transaksi_performa_kerja_print"></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div st-pagination="" st-items-by-page="10" st-template="tpl/common/pagination.custom.html"></div>
+            </div>
+        </div>
+        <div class="card" ng-if="is_edit">
+            <div class="card-header">
+                <strong>
+                    {{ formtittle }}
+                </strong>
+            </div>
+            <div class="card-body">
+                <form name="landaform" novalidate="">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="col-sm-12">
+                                <div class="form-group row">
+                                    <label class="col-sm-4 col-form-label-sm required">Karyawan</label>
+                                    <div class="col-sm-8">
+                                        <ui-select ng-model="form.karyawan_id" theme="bootstrap" class="w-100" ng-disabled="is_view || is_update" ng-change="cekriwayat(form.karyawan_id)">
+                                            <ui-select-match placeholder="Pilih Karyawan">
+                                                {{$select.selected.nama}}
+                                            </ui-select-match>
+                                            <ui-select-choices repeat="val in listKaryawan" refresh="getKarf($select.search)">
+                                                {{val.nama}}
+                                            </ui-select-choices>
+                                        </ui-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-group row">
+                                    <label class="col-sm-4 col-form-label-sm">Jabatan Sekarang</label>
+                                    <div class="col-sm-8">
+                                        <ui-select ng-model="form.jabatan_id" theme="bootstrap" class="w-100" ng-disabled="true" style="background-color: #c2cfd6;">
+                                            <ui-select-match placeholder="Tidak Ada">
+                                                {{$select.selected.nama}}
+                                            </ui-select-match>
+                                            <ui-select-choices repeat="val in listJab | filter : $select.search">
+                                                {{val.nama}}
+                                            </ui-select-choices>
+                                        </ui-select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="col-sm-12">
+                                <div class="form-group row">
+                                    <label class="col-sm-4 col-form-label-sm required">Periode</label>
+                                    <div class="col-sm-8">
+                                        <div class="input-group input-group-sm">
+                                            <input class="form-control form-control-sm" date-range-picker ng-model="form.periode" options="dateRangeOptions" required="" type="text" ng-disabled="true">
+                                            <span class="input-group-text" id="basic-addon2"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group row">
+                                    <label class="col-sm-4 col-form-label-sm">Catatan</label>
+                                    <div class="col-sm-8">
+                                        <textarea type="text" class="form-control form-control-sm" ng-model="form.catatan" ng-disabled="is_view"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-12">
+                                <table class="table b-t b-light table-bordered">
+                                    <thead style="background: #f1f0f0;">
+                                        <tr>
+                                            <th style="text-align: center; font-weight: bold; width: 30%;"> Performa Kerja</th>
+                                            <th style="text-align: center; font-weight: bold; width: 30%;"> Keterangan</th>
+                                            <th style="text-align: center; font-weight: bold; width: 13%;"> Bobot</th>
+                                            <th style="text-align: center; font-weight: bold; width: 13%;"> Nilai</th>
+                                            <th style="text-align: center; font-weight: bold; width: 14%;"> Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="detailrk in detRkerja" >
+                                            <td style="text-align: left;padding-bottom: 0px;">
+                                                
+                                                    <textarea style="width: 100%" ng-disabled="true" ng-model="detailrk.keterangan" type="text"></textarea>
+                                                
+                                            </td>
+                                            <td style="text-align: left;padding-bottom: 0px;">
+                                                    <textarea style="width: 100%" ng-disabled="is_view" ng-model="detailrk.keterangan_det" type="text"></textarea>
+                                            </td>
+                                            <td style="text-align: left;padding-bottom: 0px;">
+                                                
+                                                    <input type="text" class="form-control form-control-sm" ng-model="detailrk.bobot" maxlength="45" ng-disabled="is_view" placeholder="Bobot" ng-change="jumlahtotal()"/>
+                                                
+                                            </td>
+                                            <td style="text-align: left;padding-bottom: 0px;">
+                                                
+                                                    <input type="text" class="form-control form-control-sm" ng-model="detailrk.nilai" maxlength="45" ng-disabled="is_view" placeholder="Nilai" ng-change="jumlahtotal()"/>
+                                               
+                                            </td>
+                                            <td style="text-align: left;padding-bottom: 0px;">
+                                                
+                                                    <input type="number" class="form-control form-control-sm" ng-model="detailrk.total" maxlength="45" ng-disabled="true" placeholder="Total" />
+                                                
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="5" style="text-align: right;padding-bottom: 0px;">
+                                                <div style="float: right;">
+                                                    <div class="col-md-12" style="padding: 0px;padding-top: 15px;">
+                                                        <div class="form-group row">
+                                                            <div class="col-sm-4">
+                                                                <span style="font-weight: bold;"> Total : </span>
+                                                            </div>
+                                                            <div class="col-sm-8" style="width: 10%">
+                                                                <input type="number" class="form-control form-control-sm" value="{{form.total_semua}}" ng-disabled="true"/>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <div class="pull-right">
+                    <button type="submit" class="btn btn-secondary btn-sm" ng-click="cancel()">
+                        <i class="fa fa-arrow-left"></i>
+                        &nbsp;Kembali
+                    </button>
+                    <button type="submit" class="btn btn-primary btn-sm" ng-hide="is_view" button-spinner="loading" ng-disabled="loading" ng-click="save(form, detRkerja)">
+                        <i class="fa fa-save"></i>
+                        &nbsp;Simpan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

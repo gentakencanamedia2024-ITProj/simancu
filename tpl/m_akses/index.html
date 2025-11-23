@@ -1,0 +1,559 @@
+<div class="animated fadeIn">
+    <div ng-controller="aksesCtrl">
+        <div class="card" st-pipe="callServer" st-table="displayed" ng-if="!is_edit">
+            <div class="card-header">
+                <strong class="d-md-down-none">Daftar Hak Akses</strong>
+                <div class="btn-group pull-right mt-5px" role="group">
+                    <button class="btn btn-secondary btn-sm" ng-init="isCollapsed = true" ng-click="isCollapsed = !isCollapsed">
+                        <i class="fa fa-search"></i>
+                        &nbsp;Pencarian
+                    </button>
+                    <button class="btn btn-primary btn-sm" ng-click="create();">
+                        <i class="fa fa-plus"></i>
+                        &nbsp;Tambahkan Hak Akses Baru
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0px">
+                <div class="pl-15px pr-15px">
+                    <div class="row mt-15px" ng-show="!isCollapsed">
+                        <div class="col-md-12">
+                            <div class="alert alert-secondary">
+                                <form name="landaform" novalidate="">
+                                    <div class="form-group row mb-0px">
+                                        <label for="nama" class="col-sm-1 col-form-label-sm mb-0px">Nama</label>
+                                        <div class="col-sm-3">
+                                            <input type="text" class="form-control form-control-sm" st-search="nama" id="nama" placeholder="Cari berdasarkan nama" />
+                                        </div>
+                                        <label class="col-sm-1 col-form-label-sm mb-0px">Status</label>
+                                        <div class="col-sm-2">
+                                            <select class="form-control form-control-sm" st-search="is_deleted">
+                                                <option value="0">Aktif</option>
+                                                <option value="1">Terhapus</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th st-sort="m_roles.nama" width="20%">Nama</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody ng-show="!isLoading">
+                            <tr ng-repeat="row in displayed" ng-dblclick="view(row)">
+                                <td>{{ row.nama }}</td>
+                                <td>
+                                    <div class="btn-group pull-right" role="group">
+                                        <button type="button" class="btn btn-info fa fa-pencil" ng-if="row.is_deleted == 0" ng-click="update(row)"></button>
+                                        <button type="button" class="btn btn-danger fa fa-trash" ng-if="row.is_deleted == 0" ng-click="trash(row);"></button>
+                                        <button type="button" class="btn btn-warning fa fa-refresh" ng-if="row.is_deleted == 1" ng-click="restore(row);"></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div st-pagination="" st-items-by-page="10" st-template="tpl/common/pagination.custom.html"></div>
+            </div>
+        </div>
+        <div class="card" ng-if="is_edit">
+            <div class="card-header">
+                <strong>{{ formtittle }}</strong>
+            </div>
+            <div class="card-body">
+                <form name="landaform" novalidate="">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="alert alert-light">
+                                <div class="form-group row mb-0px">
+                                    <label for="nama" class="col-sm-2 col-form-label-sm mb-0px">Nama Hak Akses</label>
+                                    <div class="col-sm-3">
+                                        <input type="text" class="form-control form-control-sm" ng-model="form.nama" id="nama" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="panel panels panel-primary">
+                                <div class="panel-heading">
+                                    <label class="i-checks">Data Master</label>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.pengguna_akses" type="checkbox"/>
+                                            <i></i>
+                                            Hak Akses
+                                        </label>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.pengguna_user" type="checkbox"/>
+                                            <i></i>
+                                            Pengguna
+                                        </label>
+                                    </div>
+                                    <!-- <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_bank" type="checkbox"/>
+                                            <i></i>
+                                            Bank
+                                        </label>
+                                    </div> -->
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_asuransi" type="checkbox"/>
+                                            <i></i>
+                                            Asuransi
+                                        </label>
+                                    </div>
+                                    <!-- <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_departemen" type="checkbox"/>
+                                            <i></i>
+                                            Departemen
+                                        </label>
+                                    </div> -->
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_jabatan" type="checkbox"/>
+                                            <i></i>
+                                            Jabatan
+                                        </label>
+                                    </div>
+                                    <!-- <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_kalender" type="checkbox"/>
+                                            <i></i>
+                                            Kalender
+                                        </label>
+                                    </div> -->
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_karyawan" type="checkbox"/>
+                                            <i></i>
+                                            Karyawan
+                                        </label><br>
+                                        <label class="i-checks" style="margin-left: 20px;">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_karyawan_create" type="checkbox">
+                                            <i></i>Create
+                                        </label>
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_karyawan_update" type="checkbox">
+                                            <i></i>Update
+                                        </label>
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_karyawan_delete" type="checkbox">
+                                            <i></i>Delete
+                                        </label>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_pelatihan" type="checkbox"/>
+                                            <i></i>
+                                            Pelatihan
+                                        </label>
+                                    </div>
+                                    <!-- <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_pengumuman" type="checkbox"/>
+                                            <i></i>
+                                            Pengumuman
+                                        </label>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_profesi" type="checkbox"/>
+                                            <i></i>
+                                            Profesi
+                                        </label>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_shift" type="checkbox"/>
+                                            <i></i>
+                                            Shift
+                                        </label>
+                                    </div> -->
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_struktur_organisasi" type="checkbox"/>
+                                            <i></i>
+                                            Struktur Organisasi
+                                        </label>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.master_cuti" type="checkbox"/>
+                                            <i></i>
+                                            Cuti
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="panel panels panel-primary">
+                                <div class="panel-heading">
+                                    <label class="i-checks">Transaksi</label>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.transaksi_mutasi_karyawan" type="checkbox"/>
+                                            <i></i>
+                                            Mutasi Karyawan
+                                        </label><br>
+                                        <label class="i-checks" style="margin-left: 20px;">
+                                            <input ng-disabled="is_view" ng-model="form.akses.transaksi_mutasi_karyawan_create" type="checkbox">
+                                            <i></i>Create
+                                        </label>
+                                        <label class="i-checks" style="margin-left: 20px;">
+                                            <input ng-disabled="is_view" ng-model="form.akses.transaksi_mutasi_karyawan_print" type="checkbox">
+                                            <i></i>Print
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.ijin_pengajuan" type="checkbox"/>
+                                            <i></i>
+                                            Pengajuan Ijin
+                                        </label><br>
+                                        <label class="i-checks" style="margin-left: 20px;">
+                                            <input ng-disabled="is_view" ng-model="form.akses.ijin_pengajuan_create" type="checkbox">
+                                            <i></i>Create
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.ijin_approve" type="checkbox"/>
+                                            <i></i>
+                                            Persetujuan Ijin
+                                        </label><br>
+                                        <label class="i-checks" style="margin-left: 20px;">
+                                            <input ng-disabled="is_view" ng-model="form.akses.ijin_approve_approve" type="checkbox">
+                                            <i></i>Approve
+                                        </label>
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.ijin_approve_reject" type="checkbox">
+                                            <i></i>Reject
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.transaksi_rencana_kerja" type="checkbox"/>
+                                            <i></i>
+                                            Rencana Kerja
+                                        </label><br>
+                                        <label class="i-checks" style="margin-left: 20px;">
+                                            <input ng-disabled="is_view" ng-model="form.akses.transaksi_rencana_kerja_create" type="checkbox">
+                                            <i></i>Create
+                                        </label>
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.transaksi_rencana_kerja_update" type="checkbox">
+                                            <i></i>Update
+                                        </label>
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.transaksi_rencana_kerja_delete" type="checkbox">
+                                            <i></i>Delete
+                                        </label>
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.transaksi_rencana_kerja_print" type="checkbox">
+                                            <i></i>Print
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.transaksi_performa_kerja" type="checkbox"/>
+                                            <i></i>
+                                            Performa Kerja
+                                        </label><br>
+                                        <label class="i-checks" style="margin-left: 20px;">
+                                            <input ng-disabled="is_view" ng-model="form.akses.transaksi_performa_kerja_nilai" type="checkbox">
+                                            <i></i>Nilai
+                                        </label>
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.transaksi_performa_kerja_print" type="checkbox">
+                                            <i></i>Print
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="panel panels panel-primary">
+                                <div class="panel-heading">
+                                    <label class="i-checks">Laporan</label>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.laporan_jobdesk" type="checkbox"/>
+                                            <i></i>
+                                            Laporan Jobdesk
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.laporan_riwayat_jabatan" type="checkbox"/>
+                                            <i></i>
+                                            Laporan Riwayat Jabatan
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.laporan_pelatihan" type="checkbox"/>
+                                            <i></i>
+                                            Laporan Daftar Pelatihan
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.laporan_rpelatihan" type="checkbox"/>
+                                            <i></i>
+                                            Laporan Riwayat Pelatihan
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.laporan_penghargaan" type="checkbox"/>
+                                            <i></i>
+                                            Laporan Riwayat Penghargaan
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.laporan_penerbitan_teguran" type="checkbox"/>
+                                            <i></i>
+                                            Laporan Penerbitan Teguran
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.laporan_ckinerja" type="checkbox"/>
+                                            <i></i>
+                                            Laporan Catatan Kinerja
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.laporan_ijin" type="checkbox"/>
+                                            <i></i>
+                                            Laporan Ijin
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.laporan_sisacuti" type="checkbox"/>
+                                            <i></i>
+                                            Laporan Sisa Cuti
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="list-group bg-white">
+                                    <div class="list-group-item">
+                                        <label class="i-checks">
+                                            <input ng-disabled="is_view" ng-model="form.akses.laporan_asuransi" type="checkbox"/>
+                                            <i></i>
+                                            Laporan Asuransi
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4" style="margin-top: 20px;">
+                            <div class="panel panels panel-primary">
+                                <div class="panel-heading">
+                                    <label class="i-checks">Data Karyawan</label>
+                                </div>
+                                <div class="list-group-item bg-white">
+                                    <label style="font-weight: bold;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_pendidikan" type="checkbox">
+                                            <i></i> Data Pendidikan
+                                    </label><br/>
+                                    <label class="i-checks" style="margin-left: 20px;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_pendidikan_create" type="checkbox">
+                                            <i></i>Create
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_pendidikan_update" type="checkbox">
+                                            <i></i>Update
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_pendidikan_delete" type="checkbox">
+                                            <i></i>Delete
+                                    </label>
+                                </div>
+                                <div class="list-group-item bg-white">
+                                    <label style="font-weight: bold;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_keluarga" type="checkbox">
+                                            <i></i> Data Keluarga
+                                    </label><br/>
+                                    <label class="i-checks" style="margin-left: 20px;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_keluarga_create" type="checkbox">
+                                            <i></i>Create
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_keluarga_update" type="checkbox">
+                                            <i></i>Update
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_keluarga_delete" type="checkbox">
+                                            <i></i>Delete
+                                    </label>
+                                </div>
+                                <div class="list-group-item bg-white">
+                                    <label style="font-weight: bold;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_jabatan" type="checkbox">
+                                            <i></i> Riwayat Jabatan
+                                    </label>
+                                </div>
+                                <div class="list-group-item bg-white">
+                                    <label style="font-weight: bold;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_pelatihan" type="checkbox">
+                                            <i></i> Riwayat Pelatihan
+                                    </label><br>
+                                    <label class="i-checks" style="margin-left: 20px;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_pelatihan_create" type="checkbox">
+                                            <i></i>Create
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_pelatihan_update" type="checkbox">
+                                            <i></i>Update
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_pelatihan_delete" type="checkbox">
+                                            <i></i>Delete
+                                    </label>
+                                </div>
+                                <div class="list-group-item bg-white">
+                                    <label style="font-weight: bold;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_asuransi" type="checkbox">
+                                            <i></i> Asuransi
+                                    </label><br/>
+                                    <label class="i-checks" style="margin-left: 20px;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_asuransi_create" type="checkbox">
+                                            <i></i>Create
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_asuransi_update" type="checkbox">
+                                            <i></i>Update
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_asuransi_delete" type="checkbox">
+                                            <i></i>Delete
+                                    </label>
+                                </div>
+                                <div class="list-group-item bg-white">
+                                    <label style="font-weight: bold;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_hukuman" type="checkbox">
+                                            <i></i> Riwayat Hukuman
+                                    </label><br/>
+                                    <label class="i-checks" style="margin-left: 20px;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_hukuman_create" type="checkbox">
+                                            <i></i>Create
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_hukuman_update" type="checkbox">
+                                            <i></i>Update
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_hukuman_delete" type="checkbox">
+                                            <i></i>Delete
+                                    </label>
+                                </div>
+                                <div class="list-group-item bg-white">
+                                    <label style="font-weight: bold;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_penghargaan" type="checkbox">
+                                            <i></i> Riwayat Penghargaan
+                                    </label><br/>
+                                    <label class="i-checks" style="margin-left: 20px;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_penghargaan_create" type="checkbox">
+                                            <i></i>Create
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_penghargaan_update" type="checkbox">
+                                            <i></i>Update
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_penghargaan_delete" type="checkbox">
+                                            <i></i>Delete
+                                    </label>
+                                </div>
+                                <div class="list-group-item bg-white">
+                                    <label style="font-weight: bold;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_file" type="checkbox">
+                                            <i></i>Riwayat File
+                                    </label>
+                                </div>
+                                <div class="list-group-item bg-white">
+                                    <label style="font-weight: bold;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_pengembangan_diri" type="checkbox">
+                                            <i></i> Pengembangan Diri
+                                    </label><br/>
+                                    <label class="i-checks" style="margin-left: 20px;">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_pengembangan_diri_create" type="checkbox">
+                                            <i></i>Create
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_pengembangan_diri_update" type="checkbox">
+                                            <i></i>Update
+                                    </label>
+                                    <label class="i-checks">
+                                        <input ng-disabled="is_view" ng-model="form.akses.r_pengembangan_diri_delete" type="checkbox">
+                                            <i></i>Delete
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <div class="pull-right">
+                    <button type="submit" class="btn btn-secondary btn-sm" ng-click="cancel()">
+                        <i class="fa fa-arrow-left"></i>
+                        &nbsp;Kembali
+                    </button>
+                    <button type="submit" class="btn btn-primary btn-sm" ng-hide="is_view" button-spinner="loading" ng-disabled="loading" ng-click="save(form)">
+                        <i class="fa fa-save"></i>
+                        &nbsp;Simpan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

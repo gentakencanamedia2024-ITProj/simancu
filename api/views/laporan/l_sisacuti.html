@@ -1,0 +1,144 @@
+<style type="text/css">
+    th, td{
+    padding:5px;
+    color:black;
+    border: 1px solid #2f2f2f;
+    border-width: thin;
+    vertical-align: middle;
+    font-size: 12px;
+    font-family : Arial, Helvetica, sans-serif;
+    }
+    .align-left{
+    text-align: left;
+    }
+    .align-center{
+    text-align: center;
+    }
+    .align-right{
+    text-align: right;
+    }
+    .l_title{
+    font-family : Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    text-align: center;
+    margin: 0px;
+    }
+    .ket_gd{
+    margin: 0px;
+    font-size: 12px;
+    font-family : Arial, Helvetica, sans-serif;
+    text-align: center;
+    }
+    h4{
+        font-size: 14px;
+    }
+</style>
+<div class="card-body" id="print">
+    <div align="left">
+        <div class="row">
+            <div class="col-md-12">
+                <br/>
+                <center>
+                    <div>
+                        <h4 class="l_title">
+                            Laporan Sisa Cuti
+                        </h4>
+                        <p class="ket_gd">
+                            Sub Bagian : {{nama_sub_bagian}}
+                        </p>
+                        <p class="ket_gd">
+                            Karyawan : {{ nama_karyawan }}
+                        </p>
+                        <p class="ket_gd">
+                            Dicetak Oleh : {{ user.nama }}
+                        </p>
+                        <p class="ket_gd">
+                            Dicetak Pada : {{ "now"|date("d/m/Y") }}
+                        </p>
+                    </div>
+                </center><br>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="table-responsive">
+    <table border="1" style="border-collapse: collapse; width: 100%">
+        <thead>
+            <tr>
+                <th rowspan="2">
+                    Nama Karyawan
+                </th>
+                <th rowspan="2">
+                    Jabatan
+                </th>
+                <th rowspan="2">
+                    Sub Bagian
+                </th>
+                <th class="text-center" colspan="3">
+                    Detail Sisa
+                </th>
+                <th class="align-center" rowspan="2">
+                    Riwayat Cuti
+                </th>
+            </tr>
+            <tr>
+                <th class="text-left">
+                    Tipe Cuti
+                </th>
+                <th class="text-center">
+                    Total
+                </th>
+                <th class="text-center">
+                    Sisa
+                </th>
+            </tr>
+        </thead>    
+        <tbody>
+        {%for key, val in data%}    
+            <tr>
+                <td class="align-left" rowspan="{{val.rowspan}}">
+                    {{val.nama}}
+                </td>
+                <td class="align-left" rowspan="{{val.rowspan}}">
+                    {{val.nama_jabatannya}}
+                </td>
+                <td class="align-left" rowspan="{{val.rowspan}}">
+                    {{val.nama_sub_bagiannya}}
+                </td>
+                <td class="align-left">
+                    {{val.index.nama}}
+                </td>
+                <td class="align-center">
+                    {{val.index.lama}}
+                </td>
+                <td class="align-center">
+                    {{val.index.sisa_cuti}}
+                </td>
+                <td class="align-left" rowspan="{{val.rowspan}}">
+                    {%for c in val.riwayatcuti%}
+                    <div>
+                        - <span ng-if="c != NULL" style="font-weight: bold;">Cuti : </span>{{c.nama_cuti}} <br>
+                        &nbsp;&nbsp;<span ng-if="c != NULL" style="font-weight: bold;">Ket : </span>{{c.ket_cuti}} <br>
+                        &nbsp;&nbsp;<span ng-if="c != NULL" style="font-weight: bold;">Dari : </span>{{c.mulai_cuti | date}} <br>
+                        &nbsp;&nbsp;<span ng-if="c != NULL" style="font-weight: bold;">Sampai : </span>{{c.selesai_cuti | date}}<br><br>
+                    </div>
+                    {%endfor%}
+                </td>
+            </tr>
+            {%for k, v in val.detail%}
+            <tr>
+                <td class="align-left">
+                    {{v.nama}}
+                </td>
+                <td class="align-center">
+                    {{v.lama}} 
+                </td>
+                <td class="align-center">
+                    {{v.sisa_cuti}} 
+                </td>
+            </tr>
+            {%endfor%}
+        {%endfor%}
+    </tbody>
+    </table>
+</div>

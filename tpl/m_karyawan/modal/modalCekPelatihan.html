@@ -1,0 +1,27 @@
+<div class="modal-header bg-danger text-white">
+    <h4 class="modal-title">
+        Pelatihan Yang Belum diikuti
+    </h4>
+</div>
+<div class="modal-body">
+    <div class="table-responsive">
+        <table class="table">
+            <tr>
+                <th style="width: 30px"><center>No</center></th>
+                <th><center>Pelatihan</center></th>
+            </tr>
+            <tr ng-repeat="ls in list">
+                <td align="center">{{$index +1}}</td>
+                <td>{{ls.jenis_pelatihan }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+<div class="modal-footer">
+    <div class="btn-group pull-right" role="group">
+        <button class="btn btn-danger btn-sm" ng-click="tutup()" type="button">
+            Tutup
+        </button>
+    
+    </div>
+</div>

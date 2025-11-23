@@ -1,0 +1,43 @@
+<div class="col-md-12">
+    <div class="row">
+        <div class="col-md-12">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th rowspan="2">
+                            Nama Jabatan
+                        </th>
+                        <th class="text-center" colspan="2">
+                            Jobdesk & Kualifikasi
+                        </th>
+                    </tr>
+                    <tr>
+                        <th style="text-align: center;">
+                            Jobdesk
+                        </th>
+                        <th style="text-align: center;">
+                            Kualifikasi
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="val in listjobdeskkualifikasi">
+                        <td rowspan="{{val.rowspan}}">
+                            {{val.nama_jabatan}}
+                        </td>
+                        <td class="align-left">
+                            <ol type="number" style="padding-left: 15px;">
+                               <li ng-repeat="jb in val.jobdesk">{{jb}}</li> 
+                            </ol>
+                        </td>
+                        <td class="align-left">
+                            <ol type="number" style="padding-left: 15px;">
+                               <li ng-repeat="std in val.standart">{{std}}</li> 
+                            </ol>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

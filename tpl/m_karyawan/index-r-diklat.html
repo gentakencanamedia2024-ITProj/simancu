@@ -1,0 +1,77 @@
+<div class="row">
+    <div class="col-md-12" style="margin-bottom: 10px;">
+        <div class="float-right">
+            <button class="btn btn-primary btn-sm" ng-click="modalDiklat(true,{})" ng-hide="is_view" ng-if="user.akses.r_pelatihan_create">
+                Tambah Riwayat Pelatihan
+            </button>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>
+                                No
+                            </th>
+                            <th>
+                                Nama
+                            </th>
+                            <th>
+                                Tanggal Pelatihan
+                            </th>
+                            <th>
+                                Jenis Pelatihan
+                            </th>
+                            <th>
+                                Penyelenggara
+                            </th>
+                            <th style="width: 110px;">
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="val in list_r_diklat">
+                             <td align="left">
+                                {{$index + 1}}
+                            </td>
+                            <td>
+                                {{val.nama}}
+                            </td>
+                            <td>
+                                {{val.tanggal_diklat | date : "dd MMM yyyy"}} - {{val.tanggal_selesai_diklat | date : "dd MMM yyyy"}}
+                            </td>
+                            <td>
+                                {{val.nama_jenispelatihan}}
+                            </td>
+                            <td>
+                                {{val.penyelenggara}}
+                            </td>
+                            <td style="text-align: right;">
+                                <div class="btn-group" role="group">
+                                    <a class="btn btn-success btn-table btn-sm" ng-if="val.available_file == '1'" href="{{val.filepath_index}}" target="_blank" title="Download File Pelatihan">
+                                        <i class="fa fa-file-pdf-o">
+                                        </i>
+                                    </a>
+                                    <button class="btn btn-primary btn-table btn-sm" ng-click="modalDiklat(false,val)" ng-hide="is_view" title="Edit" ng-if="user.akses.r_pelatihan_update">
+                                        <i class="fa fa-pencil">
+                                        </i>
+                                    </button>
+                                    <button class="btn btn-danger btn-table btn-sm" ng-click="trash_diklat(val.id, val.karyawan_id);" ng-hide="is_view" title="Delete" ng-if="user.akses.r_pelatihan_delete">
+                                        <i class="fa fa-trash">
+                                        </i>
+                                    </button>
+                                    <!-- <a class="btn btn-success btn-table" href="{{v.filePath}}" ng-if="!!v.file" target="_blank" title="Download File">
+                                        <i class="fa fa-file-pdf-o">
+                                        </i>
+                                    </a> -->
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

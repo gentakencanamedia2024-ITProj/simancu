@@ -1,0 +1,58 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>
+                                No
+                            </th>
+                            <th>
+                                Nama File
+                            </th>
+                            <th>
+                                Tipe File
+                            </th>
+                            <th>
+                                Tanggal Upload
+                            </th>
+                            <th style="width: 110px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="val in list_r_file">
+                            <td align="left">
+                                {{$index + 1}}
+                            </td>
+                            <td>
+                                {{val.nama}}
+                            </td>
+                            <td>
+                                <span ng-if="val.reff_type == 'r_pendidikan'">Riwayat Pendidikan</span>
+                                <span ng-if="val.reff_type == 'r_keluarga_nikah'">Riwayat Keluarga</span>
+                                <span ng-if="val.reff_type == 'r_keluarga_cerai'">Riwayat Keluarga</span>
+                                <span ng-if="val.reff_type == 'r_keluarga'">Riwayat Keluarga</span>
+                                <span ng-if="val.reff_type == 'r_diklat'">Riwayat Pelatihan</span>
+                                <span ng-if="val.reff_type == 'r_hukuman'">Riwayat Hukuman</span>
+                                <span ng-if="val.reff_type == 't_asuransi'">Asuransi</span>
+                                <span ng-if="val.reff_type == 'r_penghargaan'">Riwayat Penghargaan</span>
+                            </td>
+                            <td>
+                                {{val.created_at | date : "dd MMM yyyy"}}
+                            </td>
+                            <td style="text-align: center;">
+                                <div class="btn-group" role="group">
+                                    <a class="btn btn-success btn-table btn-sm" href="{{val.filepath_file}}" target="_blank" title="Download File">
+                                        <i class="fa fa-file-pdf-o">
+                                        </i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

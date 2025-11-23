@@ -1,0 +1,86 @@
+<div class="modal-header">
+    <h4 class="modal-title">
+        Riwayat Pelatihan
+    </h4>
+</div>
+<div class="modal-body">
+    <form class="form-horizontal form-validation" name="landaform" novalidate="">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Jenis Pelatihan</label>
+                        <div class="col-sm-8">
+                            <ui-select ng-model="form.m_pelatihan_id" theme="bootstrap" class="w-100" ng-disabled="is_view" ng-change="penyelenggara(form.m_pelatihan_id)">
+                                <ui-select-match placeholder="Pilih Pelatihan">
+                                    {{$select.selected.nama}}
+                                </ui-select-match>
+                                <ui-select-choices position="down" repeat="val in listPel | filter : $select.search">
+                                    {{val.nama}}
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Penyelenggara</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.penyelenggara" ng-disabled="is_view" placeholder="Penyelenggara" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Nama Pelatihan</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.nama" ng-disabled="is_view" placeholder="Nama" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Tanggal Pelatihan</label>
+                        <div class="col-sm-8">
+                            <div class="input-group input-group-sm">
+                                <input class="form-control form-control-sm" date-range-picker ng-model="form.tgl_diklat" options="dateRangeOptions" required="" type="text" ng-disabled="is_view">
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Lokasi</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.lokasi" ng-disabled="is_view" placeholder="Lokasi Pelatihan" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">File Sertifikat</label>
+                        <div class="col-sm-8">
+                            <input accept="application/pdf" base-sixty-four-input="" ng-model="form.file_diklat" type="file"/>
+                            <a class="btn btn-primary btn-sm" href="{{form.filepath_diklat}}" ng-if="!!form.nama_file" style="margin-top: 10px;">
+                                Download File Sertifikat
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="btn-group pull-right" role="group">
+        <button class="btn btn-danger btn-sm" ng-click="tutup()" type="button">
+            Tutup
+        </button>
+        <button class="btn btn-info btn-sm" ng-click="save()" button-spinner="loading" ng-disabled="loading" type="button">
+            Simpan
+        </button>
+    </div>
+</div>

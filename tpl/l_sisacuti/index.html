@@ -1,0 +1,186 @@
+<div class="animated fadeIn">
+    <div ng-controller="lSisacuti">
+        <div class="card">
+            <div class="card-header">
+                <strong>
+                    Laporan Sisa Cuti
+                </strong>
+            </div>
+            <div class="card-body p-0px">
+                <div class="pl-15px pr-15px">
+                    <div class="row mt-15px">
+                        <div class="col-md-12">
+                            <form name="landaform" novalidate="">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label>Karyawan : </label>
+                                        <div class="form-group">
+                                            <ui-select on-select="default()" ng-model="form.karyawan" theme="bootstrap">
+                                                <ui-select-match placeholder="Cari Berdarkan Karyawan">
+                                                    {{$select.selected.nama}}
+                                                </ui-select-match>
+                                                <ui-select-choices position="down" refresh="cariKaryawan($select.search)" repeat="vals in listKaryawan | filter : $select.search">
+                                                    {{vals.nama}}
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <!-- -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Bagian : </label>
+                                        <div class="form-group">
+                                            <ui-select on-select="default()" class="ui-select-sm ui-select-container" ng-disabled="is_view" ng-model="form.sub_bagian" theme="bootstrap">
+                                                <ui-select-match placeholder="Pilih Sub Bagian">
+                                                    {{ $select.selected.nama }}
+                                                </ui-select-match>
+                                                <ui-select-choices position="down" repeat="val in listBagian | filter : $select.search">
+                                                    {{ val.nama }}
+                                                </ui-select-choices>
+                                            </ui-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Tipe Cuti : </label>
+                                        <div class="form-group">
+                                            <ui-select on-select="default()" class="ui-select-sm ui-select-container" ng-disabled="is_view" ng-model="form.nama_cuti" theme="bootstrap">
+                                                <ui-select-match placeholder="Pilih Tipe Cuti">
+                                                    {{ $select.selected.nama }}
+                                                </ui-select-match>
+                                                <ui-select-choices position="down" repeat="vals in listCuti | filter : $select.search">
+                                                    {{ vals.nama }}
+                                                </ui-select-choices>
+                                            </ui-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12" style="text-align: center;padding-bottom: 10px;">
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" ng-click="view(0, 0)">
+                                                <i class="fa fa-search">
+                                                </i>
+                                                Tampilkan
+                                            </button>
+                                            <button class="btn btn-secondary btn-sm" ng-click="reset()  ">
+                                                <i class="fa fa-refresh">
+                                                </i>
+                                                Reset
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card" ng-show="tampilkan">
+            <div class="card-header card-header-white">
+                <div class="btn-group pull-right">
+                    <button class="btn btn-outline-primary btn-sm pull-right" ng-click="view(1, 0)">
+                        <i class="fa fa-file">
+                        </i>
+                        Excel
+                    </button>
+                    <button class="btn btn-outline-primary btn-sm pull-right" ng-click="view(0, 1)">
+                        <i class="fa fa-print">
+                        </i>
+                        Print
+                    </button>
+                </div>
+            </div>
+            <div class="card-body" id="print">
+                <div align="left">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <br/>
+                            <center>
+                                <h2 class="header-laporan">
+                                    LAPORAN SISA CUTI
+                                </h2>
+                                <p class="mb-0">Sub bagian : {{ form.sub_bagian.nama || 'Semua Sub Bagian' }}</p>
+                                <p class="mb-0">Karyawan : {{ form.karyawan.nama || 'Semua Karyawan' }}</p>
+                            </center>
+                            <div class="table-responsive mt-3">
+                                <table border="1" class="table table-striped table-hover table-bordered table-print">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2">
+                                                Nama Karyawan
+                                            </th>
+                                            <th rowspan="2">
+                                                Jabatan
+                                            </th>
+                                            <th rowspan="2">
+                                                Sub Bagian
+                                            </th>
+                                            <th class="text-center" colspan="3">
+                                                Detail Sisa
+                                            </th>
+                                            <th class="align-center" rowspan="2">
+                                                Riwayat Cuti
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-left">
+                                                Tipe Cuti
+                                            </th>
+                                            <th class="text-center">
+                                                Total
+                                            </th>
+                                            <th class="text-center">
+                                                Sisa
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody ng-repeat="val in data">
+                                        <tr>
+                                            <td class="align-left" rowspan="{{val.rowspan}}">
+                                                {{val.nama}}
+                                            </td>
+                                            <td class="align-left" rowspan="{{val.rowspan}}">
+                                                {{val.nama_jabatannya}}
+                                            </td>
+                                            <td class="align-left" rowspan="{{val.rowspan}}">
+                                                {{val.nama_sub_bagiannya}}
+                                            </td>
+                                            <td class="align-left">
+                                                {{val.index.nama}}
+                                            </td>
+                                            <td class="align-center">
+                                                {{val.index.lama}}
+                                            </td>
+                                            <td class="align-center">
+                                                {{val.index.sisa_cuti}}
+                                            </td>
+                                            <td class="align-left" rowspan="{{val.rowspan}}">
+                                                <div style="height: 120px;overflow-y: scroll;">
+                                                    <div ng-repeat="c in val.riwayatcuti">
+                                                        - <span style="font-weight: bold;">Cuti : </span>{{c.nama_cuti}} <br>
+                                                        &nbsp;&nbsp;<span style="font-weight: bold;">Ket : </span>{{c.ket_cuti}} <br>
+                                                        &nbsp;&nbsp;<span style="font-weight: bold;">Dari : </span>{{c.mulai_cuti | date}} <br>
+                                                        &nbsp;&nbsp;<span style="font-weight: bold;">Sampai : </span>{{c.selesai_cuti | date}}<br><br>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr ng-repeat="v in val.detail">
+                                            <td class="align-left">
+                                                {{v.nama}}
+                                            </td>
+                                            <td class="align-center">
+                                                {{v.lama}} 
+                                            </td>
+                                            <td class="align-center">
+                                                {{v.sisa_cuti}} 
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

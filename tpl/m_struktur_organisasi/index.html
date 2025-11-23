@@ -1,0 +1,68 @@
+<style type="text/css">
+    #div-chart {
+        min-width: 300px;
+        overflow: scroll !important;
+        /*min-width: 300px;*/
+        /*max-width: 900px;*/
+        margin: 1em auto;
+        border: 1px solid silver;
+    }
+
+    #div-chart h4 {
+        text-transform: none;
+        font-size: 11px;
+        padding: 0;
+        font-weight: normal;
+    }
+    #div-chart p {
+        font-size: 13px;
+        line-height: 16px;
+    }
+</style>
+<div class="animated fadeIn">
+    <div ng-controller="msoCtrl">
+        <div class="card">
+            <div class="card-header">
+                <strong class="d-md-down-none">
+                    Daftar Struktur Organisasi
+                </strong>
+            </div>
+            <div class="card-body p-0px">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" ng-click="showData('list')">
+                        <a aria-controls="home" aria-selected="true" class="nav-link" ng-class="show_list == true ? 'active' : '' " role="tab">
+                            List
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-click="showData('chart')">
+                        <a aria-controls="profile" aria-selected="false" class="nav-link" ng-class="show_list == false ? 'active' : '' " role="tab">
+                            Chart
+                        </a>
+                    </li>
+                </ul>
+                <div class="tab-content" id="myTabContent">
+                    <div ng-show="show_list">
+                        <div ng-include="'tpl/m_struktur_organisasi/list.html'">
+                        </div>
+                    </div>
+                    <div ng-show="show_chart">
+                        <!-- <div id="div-chart">
+                        </div> -->
+                        <div id="div-chart2" style="overflow: auto;">
+                        </div>
+                    </div>
+                </div>
+                <!-- <uib-tabset active="activeForm">
+                    <uib-tab heading="List Data" index="0">
+                        <div ng-include="'tpl/m_struktur_organisasi/list.html'">
+                        </div>
+                    </uib-tab>
+                    <uib-tab heading="Chart Struktur" index="1">
+                        <div ng-include="'tpl/m_struktur_organisasi/chart.html'">
+                        </div>
+                    </uib-tab>
+                </uib-tabset> -->
+            </div>
+        </div>
+    </div>
+</div>

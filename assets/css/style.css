@@ -1,0 +1,144 @@
+td, th {
+    padding: 5px;
+    font-size: 11px;
+    font-family: Verdana, Geneva, sans-serif;
+}
+.header-laporan {
+    margin: 0px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+.header-text {
+    font-size: 13px;
+    margin-bottom: 15px;
+    font-family: Verdana, Geneva, sans-serif;
+}
+/**
+ * Tabel Laporan
+ */
+.font-10px{
+    font-size: 10px !important;
+}
+.table-laporan tr {
+    background-color: #fff;
+    border-bottom: none;
+}
+.table-laporan td {
+    border: none !important;
+}
+.table-laporan tbody+tbody {
+    border-top: none;
+}
+.table-laporan tbody tr:nth-of-type(odd) {
+    background-color: #f2f7fb;
+}
+.table-laporan thead tr {
+    background-color: #263444;
+    color: white;
+}
+.table-laporan tbody tr th {
+    background-color: #263444;
+    color: white;
+}
+.table-laporan tbody tr:hover {
+    background-color: #f2f7fb;
+}
+.table-laporan tfoot tr {
+    background-color: #263444;
+    color: white;
+}
+.table-laporan-border tr {
+    background-color: #ffffff;
+    border-bottom: none;
+}
+.table-laporan-border td, .table-laporan-border th {
+    border: 1px solid #263444
+}
+.table-laporan-border tbody+tbody {
+    border-top: none;
+}
+.table-laporan-border thead tr th{
+    border-bottom: none;
+}
+.table-laporan-border thead tr {
+    background-color: #263444 !important;
+    color: white;
+    border: 1px solid #263444;
+}
+.table-laporan-border tbody tr th {
+    color: white;
+    border: 1px solid #263444;
+}
+.table-laporan-border tbody tr:hover {
+    background-color: #f2f7fb;
+}
+.table-laporan-border tfoot tr {
+    background-color: #263444;
+    color: white;
+}
+.table-laporan-striped tr {
+    background-color: #ffffff;
+    border: 1px solid #263444;
+}
+.table-laporan-striped tbody+tbody {
+    border-top: none;
+}
+.table-laporan-striped th, .table-laporan-striped td{
+    /*border-bottom: 1px solid #263444;*/
+    /*border-top: 1px solid #263444;*/
+}
+.table-laporan-striped thead tr th {
+    background-color: #263444;
+    color: white;
+    border-bottom: 1px solid #263444;
+}
+.table-laporan-striped tbody tr th {
+    color: white;
+}
+.table-laporan-striped tbody tr:hover {
+    background-color: #f2f7fb;
+}
+.table-laporan-striped tfoot tr {
+    background-color: #263444;
+    color: white;
+}
+.header-laporan {
+    margin: 0px;
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+.content-center {
+    text-align: center;
+}
+.header-laporan-wrapper {
+    margin-bottom: 15px;
+    margin-top: 15px;
+    color: #525252;
+}
+.table-laporan thead tr th{
+    border-bottom: none;
+    border-top: none;
+    vertical-align: middle;
+    height: auto;
+}
+/**
+ * End tabel laporan
+ */
+.sidebar .nav{
+    width: 225px;
+}
+.sidebar .sidebar-nav{
+    width: 225px;
+}
+.sidebar-fixed .sidebar{
+    width: 225px;
+}
+.app-header.navbar .navbar-brand{
+    width: 225px;
+}
+.non-body {
+    background-color: #263444!important;
+    color: white;
+}

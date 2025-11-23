@@ -1,0 +1,136 @@
+<div class="modal-header">
+    <h4 class="modal-title">
+        Riwayat Pembinaan
+    </h4>
+</div>
+<div class="modal-body">
+    <form class="form-horizontal form-validation" name="landaform" novalidate="">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Jenis Pembinaan</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.m_hukuman_id" ng-disabled="is_view" placeholder="Jenis Hukuman" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Tingkat</label>
+                        <div class="col-sm-8">
+                            <div class="btn-group">
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid ng-not-empty" ng-model="form.tingkat" ng-disabled="is_view"  uib-btn-radio="'ringan'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.tingkat == 'ringan'"></i>
+                                    Ringan
+                                </label>
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid active ng-not-empty" ng-model="form.tingkat" ng-disabled="is_view"  uib-btn-radio="'sedang'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.tingkat == 'sedang'"></i>
+                                    Sedang
+                                </label>
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid active ng-not-empty" ng-model="form.tingkat" ng-disabled="is_view"  uib-btn-radio="'berat'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.tingkat == 'berat'"></i>
+                                    Berat
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Konsekuensi</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.konsekuensi" ng-disabled="is_view" placeholder="Konsekuensi" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Nomor SK</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.nomor_sk" ng-disabled="is_view" placeholder="Nomor SK" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Tanggal SK</label>
+                        <div class="col-sm-8">
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control form-control-sm" ng-click="toggle($event, 'tanggal_sk')"  is-open="opened.tanggal_sk" uib-datepicker-popup="dd-MM-yyyy" ng-model="form.tanggal_sk" ng-disabled="is_view"/>
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                            </div>                                        
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Status Pembinaan</label>
+                        <div class="col-sm-8">
+                            <div class="btn-group">
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid ng-not-empty" ng-model="form.is_selama_karyawan" ng-disabled="is_view"  uib-btn-radio="'1'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.is_selama_karyawan == '1'"></i>
+                                    Selama Jadi Karyawan
+                                </label>
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid ng-not-empty" ng-model="form.is_selama_karyawan" ng-disabled="is_view"  uib-btn-radio="'0'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.is_selama_karyawan == '0'"></i>
+                                    Periode
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Masa Pembinaan</label>
+                        <div class="col-sm-8">
+                            <div class="input-group input-group-sm">
+                                <input class="form-control form-control-sm" date-range-picker ng-model="form.masa_berlaku" options="dateRangeOptions" required="" type="text" ng-disabled="is_view">
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <!-- <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Pejabat</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" ng-model="form.pejabat" ng-disabled="is_view" placeholder="Pejabat" />
+                        </div>
+                    </div>
+                </div> -->
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Alasan</label>
+                        <div class="col-sm-8">
+                            <textarea type="text" class="form-control form-control-sm" ng-model="form.alasan" ng-disabled="is_view" placeholder="Alasan" ></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">File</label>
+                        <div class="col-sm-8">
+                            <input accept="application/pdf" base-sixty-four-input="" ng-model="form.file_hukuman" type="file"/>
+                            <a class="btn btn-primary btn-sm" href="{{form.filepath_hukuman}}" ng-if="!!form.nama_file" style="margin-top: 10px;">
+                                Download File
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="btn-group pull-right" role="group">
+        <button class="btn btn-danger btn-sm" ng-click="tutup()" type="button">
+            Tutup
+        </button>
+        <button class="btn btn-info btn-sm" ng-click="save()" button-spinner="loading" ng-disabled="loading" type="button">
+            Simpan
+        </button>
+    </div>
+</div>

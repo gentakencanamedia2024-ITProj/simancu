@@ -1,0 +1,176 @@
+<div class="modal-header">
+    <h4 class="modal-title">
+        Asuransi
+    </h4>
+</div>
+<div class="modal-body">
+    <form class="form-horizontal form-validation" name="landaform" novalidate="">
+        <div class="row">
+            <div class="col-md-12" style="border-bottom: 1px solid #c2cfd6;margin-bottom: 20px;" ng-if="is_create">
+                <div class="col-sm-9">
+                    <div class="form-group row">
+                        <label class="col-sm-3 col-form-label-sm required">Refrensi Asuransi</label>
+                        <div class="col-sm-9">
+                            <ui-select ng-model="form.ref_asuransi" theme="bootstrap" class="w-100" ng-disabled="is_view" ng-change="selectAsuransi(form.ref_asuransi)">
+                                <ui-select-match placeholder="Pilih Asuransi">
+                                    {{$select.selected.nama}}
+                                </ui-select-match>
+                                <ui-select-choices position="down" repeat="val in listAsuransi | filter : $select.search">
+                                    {{val.nama}}
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Nama Vendor</label>
+                        <div class="col-sm-8">
+                            <input class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.nama" type="text"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Nama Produk</label>
+                        <div class="col-sm-8">
+                            <input class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.nama_produk" type="text"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">Nama Agen</label>
+                        <div class="col-sm-8">
+                            <input class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.nama_agen" type="text"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">
+                            Status
+                        </label>
+                        <div class="col-sm-8">
+                            <div class="btn-group">
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid ng-not-empty" ng-disabled="is_view" ng-model="form.status" uib-btn-radio="'Aktif'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.status == 'Aktif'">
+                                    </i>
+                                    Aktif
+                                </label>
+                                <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid active ng-not-empty" ng-disabled="is_view" ng-model="form.status" uib-btn-radio="'Tidak Aktif'">
+                                    <i class="fa fa-check ng-scope" ng-if="form.status == 'Tidak Aktif'">
+                                    </i>
+                                    Tidak Aktif
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">Nomor Polis</label>
+                        <div class="col-sm-8">
+                            <input class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.no_polis" type="text"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">
+                            Premi Tahunan
+                        </label>
+                        <div class="col-sm-8">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text" id="basic-addon2">
+                                    Rp.
+                                </span>
+                                <input class="form-control form-control-sm" ui-number-mask="0" ng-disabled="is_view" ng-model="form.premi_tahunan" type="text"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">
+                            Tgl Aktif Polis
+                        </label>
+                        <div class="col-sm-8">
+                            <div class="input-group input-group-sm">
+                                <input class="form-control form-control-sm" is-open="opened.tgl_aktif_polis" ng-click="toggle($event, 'tgl_aktif_polis')" ng-disabled="is_view" ng-model="form.tgl_aktif_polis" type="text" uib-datepicker-popup="dd-MM-yyyy"/>
+                                <span class="input-group-text" id="basic-addon2">
+                                    <i aria-hidden="true" class="fa fa-calendar">
+                                    </i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm required">
+                            Tgl Jatuh Tempo Polis
+                        </label>
+                        <div class="col-sm-8">
+                            <div class="input-group input-group-sm">
+                                <input class="form-control form-control-sm" is-open="opened.tgl_jatuh_tempo_polis" ng-click="toggle($event, 'tgl_jatuh_tempo_polis')" ng-disabled="is_view" ng-model="form.tgl_jatuh_tempo_polis" type="text" uib-datepicker-popup="dd-MM-yyyy"/>
+                                <span class="input-group-text" id="basic-addon2">
+                                    <i aria-hidden="true" class="fa fa-calendar">
+                                    </i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label-sm">File</label>
+                        <div class="col-sm-8">
+                            <input accept="application/pdf" base-sixty-four-input="" ng-model="form.file_asuransi" type="file"/>
+                            <a class="btn btn-primary btn-sm" href="{{form.filepath_asuransi}}" ng-if="!!form.nama_file" style="margin-top: 10px;">
+                                Download File
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12" ng-hide = "!is_manfaat">
+                <div class="col-sm-12">
+                    <table class="table table-striped b-t b-light table-bordered">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th style="text-align: center; font-weight: bold; width: 95%;">Manfaat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="detail in detManfaat" >
+                                <td>{{ $index+1 }}</td>
+                                <td style="text-align: left;">
+                                    <div class="form-group">
+                                        <label>{{detail.keterangan}}</label>
+                                        <!-- <textarea class="x-form w100" style="width: 100%" ng-disabled="true" ng-model="detail.keterangan" type="text"></textarea> -->
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="btn-group pull-right" role="group">
+        <button class="btn btn-danger btn-sm" ng-click="tutup()" type="button">
+            Tutup
+        </button>
+        <button class="btn btn-info btn-sm" ng-click="save()" button-spinner="loading" ng-disabled="loading" type="button">
+            Simpan
+        </button>
+    </div>
+</div>

@@ -1,0 +1,140 @@
+<div class="animated fadeIn">
+    <div ng-controller="lJobdesk">
+        <div class="card">
+            <div class="card-header">
+                <strong>
+                    Laporan Jobdesk
+                </strong>
+            </div>
+            <div class="card-body p-0px">
+                <div class="pl-15px pr-15px">
+                    <div class="row mt-15px">
+                        <div class="col-md-12">
+                            <form name="landaform" novalidate="">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Karyawan : </label>
+                                            <ui-select ng-model="form.karyawan" theme="bootstrap">
+                                                <ui-select-match placeholder="Cari Berdarkan Karyawan">
+                                                    {{$select.selected.nama}}
+                                                </ui-select-match>
+                                                <ui-select-choices position="down" refresh="cariKaryawan($select.search)" repeat="vals in listKaryawan | filter : $select.search">
+                                                    {{vals.nama}}
+                                                </ui-select-choices>
+                                            </ui-select>
+                                            <!-- -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Bagian : </label>
+                                            <ui-select class="ui-select-sm ui-select-container" ng-disabled="is_view" ng-model="form.sub_bagian" theme="bootstrap">
+                                                <ui-select-match placeholder="Pilih Bagian">
+                                                    {{ $select.selected.nama }}
+                                                </ui-select-match>
+                                                <ui-select-choices position="down" repeat="val in listBagian | filter : $select.search">
+                                                    {{ val.nama }}
+                                                </ui-select-choices>
+                                            </ui-select>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="col-md-3">
+                                        <div class="input-group">
+                                            <input ng-change="clearData()" class="form-control form-control-sm" date-range-picker="" options="dateRangeOptions" ng-model="form.tanggal" placeholder="Periode" type="text"/>
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text">
+                                                    <i class="fa fa-calendar"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div> -->
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <br>
+                                            <button class="btn btn-primary btn-sm" ng-click="view(0, 0)">
+                                                <i class="fa fa-search">
+                                                </i>
+                                                Tampilkan
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card" ng-show="tampilkan">
+            <div class="card-header card-header-white">
+                <div class="btn-group pull-right">
+                    <button class="btn btn-outline-primary btn-sm pull-right" ng-click="view(1, 0)">
+                        <i class="fa fa-file">
+                        </i>
+                        Excel
+                    </button>
+                    <button class="btn btn-outline-primary btn-sm pull-right" ng-click="view(0, 1)">
+                        <i class="fa fa-print">
+                        </i>
+                        Print
+                    </button>
+                </div>
+            </div>
+            <div class="card-body" id="print">
+                <div align="left">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <br/>
+                            <center>
+                                <h2 class="header-laporan">
+                                    LAPORAN JOBDESK KARYAWAN
+                                </h2>
+                                <p class="mb-0">Sub bagian : {{ form.sub_bagian.nama || 'Semua Sub Bagian' }}</p>
+                                <p class="mb-0">Karyawan : {{ form.karyawan.nama || 'Semua Karyawan' }}</p>
+                            </center>
+                            <div class="table-responsive mt-3">
+                                <table border="1" class="table table-striped table-hover table-bordered table-print">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                Nama Karyawan
+                                            </th>
+                                            <th class="text-center">
+                                                Jabatan
+                                            </th>
+                                            <th class="text-center">
+                                                Sub Bagian
+                                            </th>
+                                            <th>
+                                                Jobdesk
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody ng-repeat="val in data">
+                                        <tr>
+                                            <td class="align-left" rowspan="{{val.pekerjaan.length + 1}}">
+                                                {{val.nama}}
+                                            </td>
+                                            <td class="text-center" rowspan="{{val.pekerjaan.length + 1}}">
+                                                {{val.nama_jabatan}}
+                                            </td>
+                                            <td class="text-center" rowspan="{{val.pekerjaan.length + 1}}">
+                                                {{val.sub_bagian}}
+                                            </td>
+                                            <tr ng-repeat="v in val.pekerjaan">
+                                                <td class="align-left">
+                                                    {{v.keterangan}}
+                                                </td>
+                                            </tr>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

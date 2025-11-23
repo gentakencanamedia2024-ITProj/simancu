@@ -1,0 +1,87 @@
+<div class="row">
+    <div class="col-md-12" style="margin-bottom: 10px;">
+        <div class="float-right">
+            <button class="btn btn-primary btn-sm" ng-click="modalKeluarga(true,{})" ng-hide="is_view" ng-if="user.akses.r_keluarga_create">
+                Tambah Data Keluarga
+            </button>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>
+                                No
+                            </th>
+                            <th>
+                                NIK
+                            </th>
+                            <th>
+                                Nama
+                            </th>
+                            <th>
+                                Jenis Kelamin
+                            </th>
+                            <th>
+                                Hubungan
+                            </th>
+                            <th style="width: 110px;">
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="val in list_r_keluarga">
+                             <td align="left">
+                                {{$index + 1}}
+                            </td><td>
+                                {{val.nik}}
+                            </td>
+                            <td>
+                                {{val.nama}}
+                            </td>
+                            <td>
+                                {{val.jenkel}}
+                            </td>
+                            <td>
+                                {{val.hubungan}}
+                            </td>
+                            <td style="text-align: right;">
+                                <div class="btn-group" role="group">
+                                    <!-- Akta Anak -->
+                                    <a class="btn btn-success btn-table btn-sm" ng-if="val.available_file_aknak == '1'" href="{{val.filepath_aknak}}" target="_blank" title="Download File Akta Anak">
+                                        <i class="fa fa-file-pdf-o">
+                                        </i>
+                                    </a>
+                                    <!-- Akta Nikah -->
+                                    <a class="btn btn-success btn-table btn-sm" ng-if="val.available_file_aknik == '1'" href="{{val.filepath_aknik}}" target="_blank" title="Download File Akta Nikah">
+                                        <i class="fa fa-file-pdf-o">
+                                        </i>
+                                    </a>
+                                    <!-- Akta Cerai -->
+                                    <a class="btn btn-success btn-table btn-sm" ng-if="val.available_file_akcer == '1'" href="{{val.filepath_akcer}}" target="_blank" title="Download File Akta Cerai">
+                                        <i class="fa fa-file-pdf-o">
+                                        </i>
+                                    </a>
+                                    <button class="btn btn-primary btn-table btn-sm" ng-click="modalKeluarga(false,val)" ng-hide="is_view" title="Edit" ng-if="user.akses.r_keluarga_update">
+                                        <i class="fa fa-pencil">
+                                        </i>
+                                    </button>
+                                    <button class="btn btn-danger btn-table btn-sm" ng-click="trash_keluarga(val.id, val.karyawan_id);" ng-hide="is_view" ng-if="user.akses.r_keluarga_delete" title="Delete">
+                                        <i class="fa fa-trash">
+                                        </i>
+                                    </button>
+                                    <!-- <a class="btn btn-success btn-table" href="{{v.filePath}}" ng-if="!!v.file" target="_blank" title="Download File">
+                                        <i class="fa fa-file-pdf-o">
+                                        </i>
+                                    </a> -->
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

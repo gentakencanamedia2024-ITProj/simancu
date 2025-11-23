@@ -1,0 +1,245 @@
+<div class="sidebar">
+    <nav class="sidebar-nav">
+        <ul class="nav">
+            <li class="nav-title">
+                Menu
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" ui-sref="app.main" ui-sref-active="active">
+                    <i class="icon-speedometer">
+                    </i>
+                    Dashboard
+                </a>
+            </li>
+            <li class="nav-item nav-dropdown" ng-class="{open: $state.includes('master')}" ng-if="user.akses.master_struktur_organisasi || user.akses.master_jabatan || user.akses.master_cuti || user.akses.master_asuransi || user.akses.master_pelatihan">
+                <a class="nav-link nav-dropdown-toggle" href="#" ng-class="{active: $state.includes('master')}">
+                    <i class="icon-grid">
+                    </i>
+                    Master
+                </a>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.master_struktur_organisasi">
+                        <a class="nav-link" ui-sref="master.struktur_organisasi" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Struktur Organisasi
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="user.akses.master_jabatan">
+                        <a class="nav-link" ui-sref="master.jabatan" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Jabatan
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="user.akses.master_asuransi">
+                        <a class="nav-link" ui-sref="master.asuransi" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Asuransi
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="user.akses.master_pelatihan">
+                        <a class="nav-link" ui-sref="master.pelatihan" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Pelatihan
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="user.akses.master_cuti">
+                        <a class="nav-link" ui-sref="master.cuti" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Cuti
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li class="nav-item" ng-if="user.akses.master_karyawan">
+                <a class="nav-link" ui-sref="transaksi.karyawan" ui-sref-active="active">
+                    <i class="fa fa-group">
+                    </i>
+                    Anggota
+                </a>
+            </li>
+            <li class="nav-item" ng-if="user.akses.transaksi_mutasi_karyawan">
+                <a class="nav-link" ui-sref="transaksi.mutasi_karyawan" ui-sref-active="active">
+                    <i class="fa fa-exchange">
+                    </i>
+                    Pengangkatan Sahabat
+                </a>
+            </li>
+            <li class="nav-item nav-dropdown" ng-class="{open: $state.includes('ijin')}" ng-if="user.akses.ijin_pengajuan || user.akses.ijin_approve">
+                <a class="nav-link nav-dropdown-toggle" href="#" ng-class="{active: $state.includes('ijin')}">
+                    <i class="fa fa-edit">
+                    </i>
+                    Dana Sosial
+                </a>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.ijin_pengajuan">
+                        <a class="nav-link" ui-sref="ijin.pengajuan" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Klaim Dana Sosial
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="user.akses.ijin_approve">
+                        <a class="nav-link" ui-sref="ijin.approve" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Persetujuan Dana Sosial
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li class="nav-item nav-dropdown" ng-class="{open: $state.includes('transaksi.rencana_kerja') || $state.includes('transaksi.performa_kerja') }" ng-if="user.akses.transaksi_rencana_kerja || user.akses.transaksi_performa_kerja">
+                <a class="nav-link nav-dropdown-toggle" href="#" ng-class="{active: $state.includes('transaksi.rencana_kerja') || $state.includes('transaksi.performa_kerja') }">
+                    <i class="fa fa-briefcase">
+                    </i>
+                    Performa Kinerja
+                </a>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.transaksi_rencana_kerja">
+                        <a class="nav-link" ui-sref="transaksi.rencana_kerja" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Rencana Kerja
+                        </a>
+                    </li>
+                </ul>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.transaksi_performa_kerja">
+                        <a class="nav-link" ui-sref="transaksi.performa_kerja" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Performa Kerja
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li class="nav-item nav-dropdown" ng-class="{open: $state.includes('laporan')}" ng-if="user.akses.laporan_jobdesk || user.akses.laporan_riwayat_jabatan || user.akses.laporan_pelatihan || user.akses.laporan_rpelatihan || user.akses.laporan_penghargaan || user.akses.laporan_penerbitan_teguran || user.akses.laporan_asuransi || user.akses.laporan_pelatihan || user.akses.laporan_ckinerja || user.akses.laporan_ijin || user.akses.laporan_sisacuti">
+                <a class="nav-link nav-dropdown-toggle" href="#" ng-class="{active: $state.includes('laporan')}">
+                    <i class="fa fa-copy">
+                    </i>
+                    Laporan
+                </a>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.laporan_jobdesk">
+                        <a class="nav-link" ui-sref="laporan.jobdesk" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Jobdesk Karyawan
+                        </a>
+                    </li>
+                </ul>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.laporan_riwayat_jabatan">
+                        <a class="nav-link" ui-sref="laporan.riwayat_jabatan" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Riwayat Jabatan
+                        </a>
+                    </li>
+                </ul>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.laporan_rpelatihan">
+                        <a class="nav-link" ui-sref="laporan.rpelatihan" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Riwayat Pelatihan
+                        </a>
+                    </li>
+                </ul>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.laporan_penghargaan">
+                        <a class="nav-link" ui-sref="laporan.penghargaan" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Riwayat Penghargaan
+                        </a>
+                    </li>
+                </ul>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.laporan_penerbitan_teguran">
+                        <a class="nav-link" ui-sref="laporan.penerbitan_teguran" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Pembinaan
+                        </a>
+                    </li>
+                </ul>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.laporan_pelatihan">
+                        <a class="nav-link" ui-sref="laporan.pelatihan" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Pelatihan Belum Diikuti
+                        </a>
+                    </li>
+                </ul>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.laporan_ckinerja">
+                        <a class="nav-link" ui-sref="laporan.ckinerja" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Penilaian
+                        </a>
+                    </li>
+                </ul>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.laporan_ijin">
+                        <a class="nav-link" ui-sref="laporan.ijin" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Izin
+                        </a>
+                    </li>
+                </ul>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.laporan_sisacuti">
+                        <a class="nav-link" ui-sref="laporan.sisacuti" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Sisa Cuti
+                        </a>
+                    </li>
+                </ul>
+                <ul class="nav-dropdown-items">
+                    <li class="nav-item" ng-if="user.akses.laporan_asuransi">
+                        <a class="nav-link" ui-sref="laporan.asuransi" ui-sref-active="active">
+                            <i class="">
+                            </i>
+                            Asuransi
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <!-- <li class="nav-item nav-dropdown" ng-class="{open: $state.includes('master')}" ng-if="user.akses.transaksi_mutasi_karyawan">
+                <a class="nav-link nav-dropdown-toggle" ng-class="{active: $state.includes('master')}" href="#">
+                    <i class="fa fa-balance-scale"></i>
+                    Transaksi
+                </a>
+                <ul class="nav-dropdown-items">
+                    
+                </ul>
+            </li> -->
+            <li class="nav-title" ng-if="user.akses.pengguna_akses || user.akses.pengguna_user">
+                Pengaturan
+            </li>
+            <li class="nav-item" ng-if="user.akses.pengguna_akses">
+                <a class="nav-link" ui-sref="pengguna.akses" ui-sref-active="active">
+                    <i class="icon-cursor">
+                    </i>
+                    Hak Akses
+                </a>
+            </li>
+            <li class="nav-item" ng-if="user.akses.pengguna_user">
+                <a class="nav-link" ui-sref="pengguna.user" ui-sref-active="active">
+                    <i class="icon-people">
+                    </i>
+                    Pengguna
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>

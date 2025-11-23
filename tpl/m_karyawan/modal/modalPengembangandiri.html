@@ -1,0 +1,35 @@
+<div class="modal-header">
+    <h4 class="modal-title">
+        Rencana Pengembangan Diri
+    </h4>
+</div>
+<div class="modal-body">
+    <form class="form-horizontal form-validation" name="landaform" novalidate="">
+        <div class="row">
+            <div class="col-md-12" style="border-bottom: 1px solid #c2cfd6;margin-bottom: 20px;">
+                <uib-tabset active="activeForm">
+                    <uib-tab heading="Pencapaian" index="0">
+                        <ng-form name="nestedForm">
+                            <div ng-include="'tpl/m_karyawan/modal/pengembangan_diri.html'">
+                            </div>
+                        </ng-form>
+                    </uib-tab>
+                    <uib-tab heading="Kualifikasi dan Jobdesk" index="1">
+                        <div ng-include="'tpl/m_karyawan/modal/kualifikasi_jobdesk.html'">
+                        </div>
+                    </uib-tab>
+                </uib-tabset>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="btn-group pull-right" role="group">
+        <button class="btn btn-danger btn-sm" ng-click="tutup()" type="button">
+            Tutup
+        </button>
+        <button button-spinner="loading" class="btn btn-info btn-sm" ng-click="save(form)" ng-disabled="loading" type="button">
+            Simpan
+        </button>
+    </div>
+</div>

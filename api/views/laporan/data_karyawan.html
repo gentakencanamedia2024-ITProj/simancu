@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Data Karyawan
+        </title>
+        <link href="../../library/bootstrap3/bootstrap.css" rel="stylesheet"/>
+        <style type="text/css">
+            th,table {
+                border: none !important;
+            }
+            @media only screen {
+              body {
+                display: none;
+              }
+              .table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td {
+                border: none;
+              }
+            }
+            @media print {
+               .table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td {
+                border: none;
+               }
+            }
+        </style>
+    </head>
+    <div class="container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th style="text-align: center;vertical-align: middle;padding: 0px;margin: 0px;" width="10%">
+                        <h4 style="font-weight: bold;">
+                            CU SAWIRAN
+                        </h4>
+                        <h5 style="font-weight: 600;line-height: 20px;">
+                            Curriculum Vitae Data Pribadi Karyawan
+                        </h5>
+                        {%for key, val in data.data_diri%}
+                        <h5 style="font-weight: 600;line-height: 2px;">
+                            NIP {{val.nip}}
+                        </h5>
+                        {%endfor%}
+                        <hr style="color: #000;border-top: 3px solid #000;">
+                        </hr>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+    <div class="container">
+        <table class="table" style="margin-top: -30px;">
+            <thead>
+                <tr>
+                    <th style="text-align: center;vertical-align: middle;padding: 0px;margin: 0px;min-height: 100px;height: 100px;" width="10%">
+                        {%for key, val in data.data_diri%}
+                            {% if val.foto == null %}
+                        <img alt="Foto" src="../../img/karyawan_pasfoto/default.png" width="20%"/>
+                        {% endif %}
+                            {% if val.foto != null %}
+                        <img alt="Foto" src="../../img/karyawan_pasfoto/{{val.id}}/{{val.foto}}" width="10%"/>
+                        {% endif %}
+                        {%endfor%}
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+    <div class="container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th style="text-align: left;vertical-align: middle;padding: 0px;margin: 0px;" width="100%">
+                        <h5 style="font-weight: bold;">
+                            A. DATA PRIBADI
+                        </h5>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+        <table class="table" style="margin-top: -20px;">
+            {%for key, val in data.data_diri%}
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    1. PROFIL
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    Tanggal Mulai Kerja
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                    :
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                    {{val.tgl_mulai_kerja}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    Nomor Induk Kependudukan
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                    :
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                    {{val.nik}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    Nama
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                    :
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                    {{val.nama}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    Jenis Kelamin
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                    :
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                    {{val.jenkel}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    Tempat / Tanggal Lahir
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                    :
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                    {{val.tempat_lahir}}   /   {{val.tanggal_lahir}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    Agama
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                    :
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                    {{val.agama}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    Golongan Darah
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                    :
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                    {{val.gol_darah}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    Status Menikah
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                    :
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                    {{val.status_menikah}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    Email
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                    :
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                    {{val.email}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    Nomor Handphone
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                    :
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                    {{val.no_handphone}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    Latar Belakang Pekerjaan Sebelumnya
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                    :
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                    {{val.ket_psebelumnya}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    Alamat KTP
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                    :
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                    {{val.jalan}}
+                    <br>
+                        KECAMATAN {{val.kecamatan}}
+                        <br>
+                            KABUPATEN / KOTA {{val.kabupatenkota}}
+                            <br>
+                                PROVINSI {{val.provinsi}}
+                                <br>
+                                    KODE POS {{val.kode_pos}}
+                                </br>
+                            </br>
+                        </br>
+                    </br>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <table class="table" style="margin-top: 0px;">
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    2. DATA PENDIDIKAN
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                </td>
+            </tr>
+        </table>
+        <table class="table" style="margin-left:20px;margin-top: -20px;">
+            <thead>
+                <tr>
+                    <th style="background: #f0f1f1 !important;">
+                        NO IJAZAH
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        NAMA JENJANG
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        JENIS JENJANG
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        SEKOLAH / UNIV
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        TAHUN LULUS
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for key, val in data.riwayat_pendidikan%}
+                <tr>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.no_ijazah}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.m_jenjang_id}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.detail_jenjang}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.asal_sekolah}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.tahun_lulus}}
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+        <table class="table" style="margin-top: 0px;">
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    3. DATA ASURANSI
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                </td>
+            </tr>
+        </table>
+        <table class="table" style="margin-top: -20px;margin-left: 20px;">
+            <thead>
+                <tr>
+                    <th style="background: #f0f1f1 !important;">
+                        NAMA VENDOR
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        NAMA PRODUK
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        NAMA AGEN
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        PREMI TAHUNAN
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        TGL AKTIF
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        JATUH TEMPO
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for key, val in data.riwayat_asuransi%}
+                <tr>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.nama}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.nama_produk}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.nama_agen}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.premi_tahunan}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.tgl_aktif_polis}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.tgl_jatuh_tempo_polis}}
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+        <table class="table" style="margin-top: 0px;">
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    4. DATA KELUARGA
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                </td>
+            </tr>
+        </table>
+        <table class="table" style="margin-top: -20px;margin-left: 20px;">
+            <thead>
+                <tr>
+                    <th style="background: #f0f1f1 !important;">
+                        NIK
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        NAMA
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        TGL LAHIR
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        JENIS KELAMIN
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        HUBUNGAN
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for key, val in data.riwayat_keluarga%}
+                <tr>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.nik}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.nama}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.tanggal_lahir}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.jenkel}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.hubungan}}
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+    </div>
+
+
+    <div class="container" style="margin-top: 20px;">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th style="text-align: left;vertical-align: middle;padding: 0px;margin: 0px;" width="100%">
+                        <h5 style="font-weight: bold;">
+                            B. DATA PEKERJAAN
+                        </h5>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+        <table class="table" style="margin-top: 0px;">
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    1. RIWAYAT JABATAN
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                </td>
+            </tr>
+        </table>
+        <table class="table" style="margin-left:20px;margin-top: -20px;">
+            <thead>
+                <tr>
+                    <th style="background: #f0f1f1 !important;">
+                        STRUKTUR ORGANISASI
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        JABATAN
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        TANGGAL PENGANGKATAN
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        STATUS KARYAWAN
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for key, val in data.riwayat_jabatan%}
+                <tr>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.nama_so}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.nama_jabatan}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.tgl_mulai}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.status_karyawan}}
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+        <table class="table" style="margin-top: 0px;">
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    2. RIWAYAT PELATIHAN
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                </td>
+            </tr>
+        </table>
+        <table class="table" style="margin-top: -20px;margin-left: 20px;">
+            <thead>
+                <tr>
+                    <th style="background: #f0f1f1 !important;">
+                        NAMA
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        PENYELENGGARA
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        PERIODE
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for key, val in data.riwayat_pelatihan%}
+                <tr>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.nama}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.penyelenggara}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.tanggal_diklat}} s/d {{val.tanggal_selesai_diklat}}
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+        <table class="table" style="margin-top: 0px;">
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    3. RIWAYAT PEMBINAAN
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                </td>
+            </tr>
+        </table>
+        <table class="table" style="margin-top: -20px;margin-left: 20px;">
+            <thead>
+                <tr>
+                    <th style="background: #f0f1f1 !important;">
+                        JENIS PEMBINAAN
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        TINGKAT
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        TANGGAL SK
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        PERIODE
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for key, val in data.riwayat_hukuman%}
+                <tr>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.m_hukuman_id}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.tingkat}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.tanggal_sk}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.tanggal_mulai}} s/d {{val.tanggal_selesai}}
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+        <table class="table" style="margin-top: 0px;">
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    4. RIWAYAT PENGHARGAAN
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                </td>
+            </tr>
+        </table>
+        <table class="table" style="margin-top: -20px;margin-left: 20px;">
+            <thead>
+                <tr>
+                    <th style="background: #f0f1f1 !important;">
+                        NO. REGISTER
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        NAMA PENGHARGAAN
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        TANGGAL PEMBERIAN
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        KETERANGAN
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for key, val in data.riwayat_penghargaan%}
+                <tr>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.no_register}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.nama_penghargaan}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.tanggal_pemberian}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.keterangan}}
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+        <table class="table" style="margin-top: 0px;">
+            <tr>
+                <td style="padding: 5px 0px;padding-left:20px;font-weight: 600;" width="35%">
+                    5. PERFORMA KERJA
+                </td>
+                <td style="padding: 5px 0px;text-align: center;font-weight: 400;" width="5%">
+                </td>
+                <td style="padding: 5px 0px;" width="60%">
+                </td>
+            </tr>
+        </table>
+        <table class="table" style="margin-top: -20px;margin-left: 20px;">
+            <thead>
+                <tr>
+                    <th style="background: #f0f1f1 !important;">
+                        PERIODE
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        JABATAN
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        SUB BAGIAN
+                    </th>
+                    <th style="background: #f0f1f1 !important;">
+                        TOTAL
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for key, val in data.performakerja%}
+                <tr>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.periode_awal}} s/d {{val.periode_akhir}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.nama_jabatan}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.nama_subbagian}}
+                    </td>
+                    <td style="border-bottom: 1px solid #f0f1f1;">
+                        {{val.grandtotal}}
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+    </div>
+</html>

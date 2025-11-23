@@ -1,0 +1,581 @@
+<div class="row">
+    <div class="col-sm-6">
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Tanggal Mulai Kerja
+                </label>
+                <div class="col-sm-8">
+                    <div class="input-group input-group-sm">
+                        <input class="form-control form-control-sm" is-open="opened.tgl_mulai_kerja"
+                            ng-click="toggle($event, 'tgl_mulai_kerja')" ng-disabled="is_view" ng-model="form.tgl_mulai_kerja"
+                            placeholder="Masukkan Tanggal Mulai Kerja" type="text" uib-datepicker-popup="dd-MM-yyyy" />
+                        <span class="input-group-text" id="basic-addon2">
+                            <i aria-hidden="true" class="fa fa-calendar">
+                            </i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    NBA
+                </label>
+                <div class="col-sm-8">
+                    <input class="form-control form-control-sm" maxlength="45" ng-disabled="is_view" ng-model="form.nip" placeholder="Masukkan NIP" type="text"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    No KTP
+                </label>
+                <div class="col-sm-8">
+                    <input class="form-control form-control-sm" maxlength="45" ng-disabled="is_view" ng-model="form.nik" placeholder="Masukkan No KTP" type="text"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Nama
+                </label>
+                <div class="col-sm-8">
+                    <input class="form-control form-control-sm" maxlength="45" ng-disabled="is_view" ng-model="form.nama" placeholder="Masukkan Nama" type="text"/>
+                </div>
+            </div>
+        </div>
+        <!-- NAMPILKAN RIWAYAT SEBELUMNYA -->
+        <div class="col-sm-12" ng-if="is_riwayat">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Jabatan Sekarang
+                </label>
+                <div class="col-sm-8">
+                    <ui-select class="w-100" ng-disabled="is_view || is_riwayat" ng-model="riwayat.r_jabatan_id" style="background-color: #c2cfd6;" theme="bootstrap">
+                        <ui-select-match placeholder="Tidak Ada">
+                            {{$select.selected.nama}}
+                        </ui-select-match>
+                        <ui-select-choices repeat="val in listJab | filter : $select.search">
+                            {{val.nama}}
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-if="is_riwayat">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Tanggal Mulai
+                </label>
+                <div class="col-sm-8">
+                    <div class="input-group input-group-sm">
+                        <input class="form-control form-control-sm" is-open="opened.tgl_mulai" ng-click="toggle($event, 'tgl_mulai')" ng-disabled="is_view || is_riwayat" ng-model="riwayat.tgl_mulai" placeholder="Tanggal" type="text" uib-datepicker-popup="dd-MM-yyyy"/>
+                        <span class="input-group-text" id="basic-addon2">
+                            <i aria-hidden="true" class="fa fa-calendar">
+                            </i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-if="is_riwayat">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Status Karyawan
+                </label>
+                <div class="col-sm-8">
+                    <input class="form-control form-control-sm" ng-disabled="is_view || is_riwayat" ng-model="riwayat.status_karyawan" placeholder="Tidak Ada" type="text"/>
+                </div>
+            </div>
+        </div>
+        <!-- END OF NAMPILKAN RIWAYAT SEBELUMNYA -->
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Jenis Kelamin
+                </label>
+                <div class="col-sm-8">
+                    <div class="btn-group">
+                        <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid ng-not-empty" ng-disabled="is_view" ng-model="form.jenkel" uib-btn-radio="'Laki'">
+                            <i class="fa fa-check ng-scope" ng-if="form.jenkel == 'Laki'">
+                            </i>
+                            Laki Laki
+                        </label>
+                        <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid active ng-not-empty" ng-disabled="is_view" ng-model="form.jenkel" uib-btn-radio="'Perempuan'">
+                            <i class="fa fa-check ng-scope" ng-if="form.jenkel == 'Perempuan'">
+                            </i>
+                            Perempuan
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Tempat Lahir
+                </label>
+                <div class="col-sm-8">
+                    <input class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.tempat_lahir_id"
+                        placeholder="Masukkan Tempat Lahir" type="text" />
+                </div>
+            </div>
+            <!-- <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Tempat Lahir
+                </label>
+                <div class="col-sm-8">
+                    <ui-select class="w-100" ng-disabled="is_view" ng-model="form.tempat_lahir_id" theme="bootstrap">
+                        <ui-select-match placeholder="Pilih Tempat Lahir">
+                            {{$select.selected.name}}
+                        </ui-select-match>
+                        <ui-select-choices repeat="val in listTTL | filter : $select.search">
+                            {{val.name}}
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div> -->
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Tanggal Lahir
+                </label>
+                <div class="col-sm-8">
+                    <div class="input-group input-group-sm">
+                        <input class="form-control form-control-sm" is-open="opened.tgl_lahir" ng-click="toggle($event, 'tgl_lahir')" ng-disabled="is_view" ng-model="form.tgl_lahir" placeholder="Masukkan Tanggal Lahir" type="text" uib-datepicker-popup="dd-MM-yyyy"/>
+                        <span class="input-group-text" id="basic-addon2">
+                            <i aria-hidden="true" class="fa fa-calendar">
+                            </i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Username
+                </label>
+                <div class="col-sm-8">
+                    <input class="form-control form-control-sm" maxlength="45" ng-disabled="is_view" ng-model="form.username" placeholder="Masukkan Username" type="text"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Password
+                </label>
+                <div class="col-sm-8">
+                    <input class="form-control form-control-sm" maxlength="45" ng-disabled="is_view" ng-model="form.password" placeholder="Masukkan Password" type="password"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-if="user.type == 'admin'">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Akses Login
+                </label>
+                <div class="col-sm-8">
+                    <ui-select class="w-100" ng-disabled="is_view" ng-model="form.akses_login" theme="bootstrap">
+                        <ui-select-match placeholder="Pilih Akses Login">
+                            {{$select.selected.nama}}
+                        </ui-select-match>
+                        <ui-select-choices repeat="val in listaksesLogin | filter : $select.search">
+                            {{val.nama}}
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Kewarganegaraan
+                </label>
+                <div class="col-sm-8">
+                    <div class="btn-group">
+                        <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid ng-not-empty" ng-change="resetalamat(form)" ng-disabled="is_view" ng-model="form.kewarganegaraan" uib-btn-radio="'WNI'">
+                            <i class="fa fa-check ng-scope" ng-if="form.kewarganegaraan == 'WNI'">
+                            </i>
+                            WNI
+                        </label>
+                        <label class="btn btn-primary btn-sm ng-pristine ng-untouched ng-valid active ng-not-empty" ng-change="resetalamat(form)" ng-disabled="is_view" ng-model="form.kewarganegaraan" uib-btn-radio="'WNA'">
+                            <i class="fa fa-check ng-scope" ng-if="form.kewarganegaraan == 'WNA'">
+                            </i>
+                            WNA
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-if="form.kewarganegaraan == 'WNA'">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Keterangan
+                </label>
+                <div class="col-sm-8">
+                    <textarea class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.keterangan" type="text">
+                    </textarea>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-if="form.kewarganegaraan == 'WNI'">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Alamat KTP Detail
+                </label>
+                <div class="col-sm-8">
+                    <textarea class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.alamat_ktp" type="text">
+                    </textarea>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-if="form.kewarganegaraan == 'WNI'">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Provinsi KTP
+                </label>
+                <div class="col-sm-8">
+                    <ui-select class="w-100" ng-change="listKabktp(form.provinsi_ktp_id)" ng-disabled="is_view" ng-model="form.provinsi_ktp_id" theme="bootstrap">
+                        <ui-select-match placeholder="Pilih Provinsi Lahir">
+                            {{$select.selected.name}}
+                        </ui-select-match>
+                        <ui-select-choices repeat="val in listProvinsi | filter : $select.search">
+                            {{val.name}}
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Kabupaten / Kota KTP
+                </label>
+                <div class="col-sm-8">
+                    <ui-select class="w-100" ng-change="listKecktp(form.kabupatenkota_ktp_id)" ng-disabled="is_view" ng-model="form.kabupatenkota_ktp_id" theme="bootstrap">
+                        <ui-select-match placeholder="Pilih Kota / Kabupaten">
+                            {{$select.selected.name}}
+                        </ui-select-match>
+                        <ui-select-choices repeat="val in listKab | filter : $select.search">
+                            {{val.name}}
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Kecamatan KTP
+                </label>
+                <div class="col-sm-8">
+                    <ui-select class="w-100" ng-disabled="is_view" ng-model="form.kecamatan_ktp_id" theme="bootstrap">
+                        <ui-select-match placeholder="Pilih Kecamatan">
+                            {{$select.selected.name}}
+                        </ui-select-match>
+                        <ui-select-choices repeat="val in listKec | filter : $select.search">
+                            {{val.name}}
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-if="form.kewarganegaraan == 'WNI'">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Kode Pos KTP
+                </label>
+                <div class="col-sm-6">
+                    <input class="form-control form-control-sm" maxlength="45" ng-disabled="is_view" ng-model="form.kode_pos_ktp" placeholder="Kode Pos KTP" type="text"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-if="form.kewarganegaraan == 'WNI'">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                </label>
+                <div class="col-sm-8">
+                    <label class="i-checks">
+                        <input ng-click="copy(form.is_sama)" ng-disabled="is_view" ng-model="form.is_sama" type="checkbox">
+                            <i>
+                            </i>
+                            Alamat domisili sama dengan KTP
+                        </input>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-if="form.kewarganegaraan == 'WNI'">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Alamat Domisili Detail
+                </label>
+                <div class="col-sm-8">
+                    <textarea class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.alamat_domisili" type="text">
+                    </textarea>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-if="form.kewarganegaraan == 'WNI'">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Provinsi Domisili
+                </label>
+                <div class="col-sm-8">
+                    <ui-select class="w-100" ng-change="listKabdomf(form.provinsi_domisili_id)" ng-disabled="is_view" ng-model="form.provinsi_domisili_id" theme="bootstrap">
+                        <ui-select-match placeholder="Pilih Provinsi Lahir">
+                            {{$select.selected.name}}
+                        </ui-select-match>
+                        <ui-select-choices repeat="val in listProvinsi | filter : $select.search">
+                            {{val.name}}
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Kabupaten / Kota Domisili
+                </label>
+                <div class="col-sm-8">
+                    <ui-select class="w-100" ng-change="listKecdomf(form.kabupatenkota_domisili_id)" ng-disabled="is_view" ng-model="form.kabupatenkota_domisili_id" theme="bootstrap">
+                        <ui-select-match placeholder="Pilih Kota / Kabupaten">
+                            {{$select.selected.name}}
+                        </ui-select-match>
+                        <ui-select-choices repeat="val in listKabdom | filter : $select.search">
+                            {{val.name}}
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Kecamatan Domisili
+                </label>
+                <div class="col-sm-8">
+                    <ui-select class="w-100" ng-disabled="is_view" ng-model="form.kecamatan_domisili_id" theme="bootstrap">
+                        <ui-select-match placeholder="Pilih Kecamatan">
+                            {{$select.selected.name}}
+                        </ui-select-match>
+                        <ui-select-choices repeat="val in listKecdom | filter : $select.search">
+                            {{val.name}}
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-if="form.kewarganegaraan == 'WNI'">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Kode Pos
+                </label>
+                <div class="col-sm-6">
+                    <input class="form-control form-control-sm" maxlength="45" ng-disabled="is_view" ng-model="form.kode_pos_domisili" placeholder="Kode Pos Domisili" type="text"/>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6">
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Pas Foto
+                </label>
+                <div class="col-sm-8">
+                    <div style="overflow: hidden;background-color: rgba(0, 0, 0, 0.23);">
+                        <img class="img img-responsive img-produk img-thumbnail" data-ng-src="data:image/png;base64,{{form.file_foto.base64}}" id="foto" ng-if="!!form.file_foto.base64"/>
+                        <img class="img img-responsive img-produk img-thumbnail" id="foto" ng-if="!form.file_foto.base64 && !!form.foto" ng-src="img/karyawan_pasfoto/{{form.id }}/{{form.foto}}"/>
+                        <img class="img img-responsive img-produk img-thumbnail" id="foto" ng-if="!form.file_foto.base64 && !form.foto" ng-src="img/karyawan_pasfoto/default.png"/>
+                    </div>
+                    <div class="fileUploadr btn btn-primary edit" ng-if="!is_view" style="width: 100%;">
+                        <input accept="image/*" base-sixty-four-input="" class="upload" ng-model="form.file_foto" style="width: 100%;" type="file"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    Status Nikah
+                </label>
+                <div class="col-sm-8">
+                    <select class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.m_status_nikah">
+                        <option value="">
+                            Pilih Status Nikah
+                        </option>
+                        <option value="Menikah">
+                            Menikah
+                        </option>
+                        <option value="Belum Menikah">
+                            Belum Menikah
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Golongan PTKP
+                </label>
+                <div class="col-sm-8">
+                    <ui-select class="w-100" ng-disabled="is_view" ng-model="form.ptkp" theme="bootstrap">
+                        <ui-select-match placeholder="Pilih Golongan PTKP">
+                            {{$select.selected.nama}}
+                        </ui-select-match>
+                        <ui-select-choices position="down" repeat="val in listptkp | filter : $select.search">
+                            {{val.nama}}
+                        </ui-select-choices>
+                    </ui-select>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Agama
+                </label>
+                <div class="col-sm-8">
+                    <select class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.agama">
+                        <option value="">
+                            Pilih Agama
+                        </option>
+                        <option value="Hindu">
+                            Hindu
+                        </option>
+                        <option value="Buddha">
+                            Buddha
+                        </option>
+                        <option value="Kristen">
+                            Kristen
+                        </option>
+                        <option value="Katolik">
+                            Katolik
+                        </option>
+                        <option value="Konghucu">
+                            Konghucu
+                        </option>
+                        <option value="Islam">
+                            Islam
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Golongan Darah
+                </label>
+                <div class="col-sm-8">
+                    <select class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.gol_darah">
+                        <option value="">
+                            Pilih Golongan Darah
+                        </option>
+                        <option value="A">
+                            A
+                        </option>
+                        <option value="B">
+                            B
+                        </option>
+                        <option value="O">
+                            O
+                        </option>
+                        <option value="AB">
+                            AB
+                        </option>
+                        <option value="Belum Tahu">
+                            Belum Tahu
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm required">
+                    No Handphone
+                </label>
+                <div class="col-sm-8">
+                    <input class="form-control form-control-sm" maxlength="15" ng-disabled="is_view" ng-model="form.no_handphone" placeholder="Masukkan No Handphone" type="text"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    No Whatsapp
+                </label>
+                <div class="col-sm-8">
+                    <input class="form-control form-control-sm" maxlength="15" ng-disabled="is_view" ng-model="form.no_whatsapp" placeholder="Masukkan No Whatsapp" type="text"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    No Telepon Rumah / Darurat
+                </label>
+                <div class="col-sm-8">
+                    <input class="form-control form-control-sm" maxlength="15" ng-disabled="is_view" ng-model="form.no_telepon" placeholder="Masukkan No Telepon" type="text"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Email
+                </label>
+                <div class="col-sm-8">
+                    <input class="form-control form-control-sm" maxlength="45" ng-disabled="is_view" ng-model="form.email" placeholder="Masukkan Email" type="text"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Nomor BPJS Kesehatan
+                </label>
+                <div class="col-sm-8">
+                    <input class="form-control form-control-sm" maxlength="45" ng-disabled="is_view" ng-model="form.bpjs_kesehatan" placeholder="Masukkan No BPJS Kesehatan" type="text"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Nomor BPJS Ketenagakerjaan
+                </label>
+                <div class="col-sm-8">
+                    <input class="form-control form-control-sm" maxlength="45" ng-disabled="is_view" ng-model="form.bpjs_ketenagakerjaan" placeholder="Masukkan No BPJS Ketenagakerjaan" type="text"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                    Latar Belakang Pekerjaan Sebelumnya
+                </label>
+                <div class="col-sm-8">
+                    <textarea class="form-control form-control-sm" ng-disabled="is_view" ng-model="form.ket_psebelumnya" type="text">
+                    </textarea>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" style="text-align: right;">
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label-sm">
+                </label>
+                <div class="col-sm-8">
+                    <button class="btn btn-info fa fa-address-card col-md-12" data-toggle="tooltip" ng-click="datakaryawan(0, 1, form)" ng-disabled="is_create" title="Data Pribadi Karyawan" type="button">
+                        <i class="glyphicon glyphicon-print">
+                        </i>
+                        Cetak Data Diri Karyawan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

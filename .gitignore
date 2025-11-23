@@ -1,7 +1,5 @@
 vendor/
-api/vendor/
 api/sessions/
-api/config/
 .DS_Store
 api/.DS_Store
 .vscode/
